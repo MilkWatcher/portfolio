@@ -54,7 +54,59 @@
         .cell img, .cell video { width: 100%; height: 130px; object-fit: cover; border: 1px solid var(--line); display: block; margin-bottom: 6px; }
         .cell .folder { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 1px solid var(--line); background: #fff; margin-bottom: 6px; }
         button.cell { font: inherit; text-align: left; cursor: pointer; width: 100%; }
-        button.cell:hover, a.cell:hover { background: #cfe6f3; }
+        button.cell:hover { background: #cfe6f3; }
+        #lb { padding: 0; width: min(900px, 95vw); max-height: 95vh; margin: auto; color: inherit; }
+        #lb::backdrop { background: rgba(0, 0, 0, 0.8); }
+        html:not(.dark) #lb { background: #fff; }
+        #lb > h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        #lb-x { font: inherit; padding: 0 6px; cursor: pointer; }
+        .lb-main { display: flex; align-items: center; gap: 8px; }
+        #lb-media { flex: 1; min-width: 0; }
+        #lb-media img, #lb-media video { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; border: 1px solid var(--line); }
+        .lb-nav { font: bold 1.3rem Verdana, Tahoma, sans-serif; padding: 12px 8px; cursor: pointer; }
+        #lb-cap { text-align: center; min-height: 1.45em; }
+        #lb-strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; }
+        #lb-strip button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: 0.6; }
+        #lb-strip button.on { border-color: #1565c0; opacity: 1; }
+        #lb-strip img, #lb-strip video { width: 64px; height: 48px; object-fit: cover; display: block; }
+        .mp3 { width: 230px; margin: 0 auto; padding: 14px 14px 18px; border: 1px solid var(--line); border-radius: 22px;
+            background: linear-gradient(145deg, #f7fbfd, #b9d3e3); box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(0, 0, 0, 0.25); }
+        .mp3-screen { padding: 8px; border: 2px solid #5d7f93; border-radius: 6px; font: 12px/1.4 monospace; color: #0d2a3a;
+            background: linear-gradient(#d4ebf4, #a9cfe0); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25); }
+        .mp3-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; text-transform: uppercase; font-size: 10px; }
+        .mp3-track { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+        #mp3-art { width: 40px; height: 40px; border: 1px solid #5d7f93; flex-shrink: 0; }
+        .mp3-text { min-width: 0; flex: 1; }
+        #mp3-title { font-weight: bold; }
+        .marquee { overflow: hidden; white-space: nowrap; }
+        .marquee.scroll > span { display: inline-block; padding-left: 100%; animation: marquee 9s linear infinite; }
+        @keyframes marquee { to { transform: translateX(-100%); } }
+        .eq i { display: inline-block; width: 3px; height: 11px; margin-left: 1px; background: currentColor; transform: scaleY(0.25); transform-origin: bottom; }
+        .mp3.playing .eq i { animation: eq 0.7s ease-in-out infinite alternate; }
+        .mp3.playing .eq i:nth-child(2) { animation-delay: -0.3s; }
+        .mp3.playing .eq i:nth-child(3) { animation-delay: -0.5s; }
+        .mp3.playing .eq i:nth-child(4) { animation-delay: -0.15s; }
+        @keyframes eq { to { transform: scaleY(1); } }
+        @media (prefers-reduced-motion: reduce) { .marquee.scroll > span, .mp3.playing .eq i { animation: none; padding-left: 0; } }
+        .wheel { position: relative; width: 124px; height: 124px; margin: 16px auto 0; border: 1px solid #9bbbd0; border-radius: 50%;
+            background: linear-gradient(#fff, #d7e7f1); box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.12); color: #5d7f93; font: bold 10px Verdana, Tahoma, sans-serif; }
+        .wheel > span { position: absolute; }
+        .w-menu { top: 9px; left: 0; right: 0; text-align: center; }
+        .w-play { bottom: 9px; left: 0; right: 0; text-align: center; }
+        .w-prev, .w-next { top: 50%; transform: translateY(-50%); }
+        .w-prev { left: 9px; } .w-next { right: 9px; }
+        #mp3-open { position: absolute; inset: 38px; border: 1px solid #9bbbd0; border-radius: 50%; background: linear-gradient(#eef6fb, #c3dbe9); }
+        #mp3-open[href]:hover { background: linear-gradient(#c3dbe9, #eef6fb); }
+        #recent-tracks { margin-top: 10px; }
+        .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .cal-head button { font: inherit; padding: 0 8px; cursor: pointer; }
+        .cal { table-layout: fixed; }
+        .cal th, .cal td { padding: 4px 0; text-align: center; height: 32px; }
+        .cal td.today { background: #1b6fa8; color: #fff; font-weight: bold; }
+        .dot { display: block; width: 5px; height: 5px; margin: 1px auto 0; border-radius: 50%; background: #1565c0; }
+        #cal-note .dot { display: inline-block; vertical-align: middle; margin: 0; }
+        .cal td.today .dot { background: #fff; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
         .muted { color: #4a6f86; font-size: 0.85rem; }
         #graph { width: 100%; height: auto; border: 1px solid var(--line); background: #f0f7fb; display: block; }
         #graph .node { cursor: pointer; }
@@ -99,7 +151,16 @@
         .dark .label, .dark .details td:first-child, .dark .avatar { color: #ff4444; }
         .dark th, .dark .avatar, .dark .cell, .dark #graph { background: #1a1a1a; }
         .dark .details td:first-child, .dark tr.hl td { background: #262626; }
-        .dark button.cell:hover, .dark a.cell:hover { background: #333; }
+        .dark button.cell:hover { background: #333; }
+        .dark #lb-strip button.on { border-color: #cc0000; }
+        .dark .mp3 { background: linear-gradient(145deg, #3a3a3a, #111); box-shadow: inset 0 1px 0 #555, 0 3px 8px rgba(0, 0, 0, 0.6); }
+        .dark .mp3-screen { background: linear-gradient(#1d0d0d, #0b0505); color: #ff4444; }
+        .dark .wheel { background: linear-gradient(#2c2c2c, #151515); color: #888; }
+        .dark #mp3-open { background: linear-gradient(#262626, #1a1a1a); border-color: #444; }
+        .dark #mp3-art { border-color: #444; }
+        .dark #mp3-open[href]:hover { background: #333; }
+        .dark .cal td.today { background: #cc0000; }
+        .dark .dot { background: #ff4444; }
         .dark .cell .folder { background: #111; }
         .dark .stack { color: #aaa; }
         .dark .muted { color: #999; }
@@ -144,6 +205,48 @@
                     <a href="https://www.twitch.tv/s0jumilk" target="_blank" rel="noopener">twitch</a>
                     <a href="https://osu.ppy.sh/users/13794811" target="_blank" rel="noopener">osu!mania</a>
                     <a href="https://www.linkedin.com/in/reanielle-patrick-broas-503b07312/" target="_blank" rel="noopener">linkedin</a>
+                </div>
+            </div>
+
+            <div class="box" id="spotify">
+                <h2>rean is listening to</h2>
+                <div class="in">
+                    <div class="mp3" id="mp3">
+                        <div class="mp3-screen" aria-live="polite">
+                            <div class="mp3-top"><span id="mp3-state">loading...</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                            <div class="mp3-track">
+                                <img id="mp3-art" alt="" hidden>
+                                <div class="mp3-text">
+                                    <div class="marquee"><span id="mp3-title">...</span></div>
+                                    <div class="marquee"><span id="mp3-artist"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wheel">
+                            <span class="w-menu" aria-hidden="true">menu</span>
+                            <span class="w-prev" aria-hidden="true">&#9664;&#9664;</span>
+                            <span class="w-next" aria-hidden="true">&#9654;&#9654;</span>
+                            <span class="w-play" aria-hidden="true">&#9654;&#10074;&#10074;</span>
+                            <a id="mp3-open" target="_blank" rel="noopener" aria-label="open the song on spotify"></a>
+                        </div>
+                    </div>
+                    <ul id="recent-tracks" class="goals"></ul>
+                </div>
+            </div>
+
+            <div class="box" id="calendar">
+                <h2>rean's calendar</h2>
+                <div class="in">
+                    <div class="cal-head">
+                        <button id="cal-prev" aria-label="previous month">&lt;</button>
+                        <b id="cal-month"></b>
+                        <button id="cal-next" aria-label="next month">&gt;</button>
+                    </div>
+                    <table class="cal">
+                        <thead><tr><th>mo</th><th>tu</th><th>we</th><th>th</th><th>fr</th><th>sa</th><th>su</th></tr></thead>
+                        <tbody id="cal-days"></tbody>
+                    </table>
+                    <p class="muted" id="cal-note"><i class="dot"></i> = busy</p>
                 </div>
             </div>
 
@@ -237,6 +340,19 @@
     <p class="muted" style="text-align:center;margin-top:20px">&lt;&gt;&lt; milkwatcher was here &lt;&gt;&lt;</p>
     <p class="muted credit" style="text-align:center">background: <a href="https://www.newgrounds.com/art/view/onurhanng/frutiger-aero-night" target="_blank" rel="noopener">frutiger aero night</a> by onurhanng</p>
 </div>
+
+<dialog id="lb" class="box" aria-labelledby="lb-title">
+    <h2><span id="lb-title"></span><button id="lb-x" aria-label="close">x</button></h2>
+    <div class="in">
+        <div class="lb-main">
+            <button class="lb-nav" id="lb-prev" aria-label="previous photo">&lt;</button>
+            <div id="lb-media"></div>
+            <button class="lb-nav" id="lb-next" aria-label="next photo">&gt;</button>
+        </div>
+        <p id="lb-cap"></p>
+        <div id="lb-strip"></div>
+    </div>
+</dialog>
 
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -340,14 +456,47 @@ function renderAlbums(albums) {
     }
     function open(al) {
         box.innerHTML = `<p><button id="back">&lt; back to all trips</button> <b>${esc(al.title)}</b> <span class="muted">${[al.place, al.date].filter(Boolean).map(esc).join(' &middot; ')}</span></p>` +
-            '<div class="grid">' + al.photos.map(ph => /\.(mp4|webm|mov)$/i.test(ph.file)
-                // videos play in place: a link wrapped around controls would steal the taps
-                ? `<div class="cell">${media(src(al, ph.file), ph.caption, true)}${esc(ph.caption)}</div>`
-                : `<a class="cell" href="${esc(src(al, ph.file))}" target="_blank" rel="noopener">${media(src(al, ph.file), ph.caption)}${esc(ph.caption)}</a>`
+            '<div class="grid">' + al.photos.map((ph, j) =>
+                `<button class="cell" data-j="${j}">${media(src(al, ph.file), ph.caption)}${esc(ph.caption)}</button>`
             ).join('') + '</div>';
         box.querySelector('#back').addEventListener('click', list);
+        box.querySelectorAll('.grid button.cell').forEach(b => b.addEventListener('click', () => view(al, +b.dataset.j)));
         box.querySelector('#back').focus();
     }
+
+    // photo viewer: native <dialog> gives Esc-to-close, focus trapping and focus return
+    const lb = document.getElementById('lb'), strip = document.getElementById('lb-strip');
+    let cur, idx;
+    function show(i) {
+        const n = cur.photos.length;
+        idx = (i + n) % n;
+        const ph = cur.photos[idx];
+        document.getElementById('lb-media').innerHTML = media(src(cur, ph.file), ph.caption, true);
+        document.getElementById('lb-cap').innerHTML = `${esc(ph.caption)} <span class="muted">${idx + 1} / ${n}</span>`;
+        strip.querySelectorAll('button').forEach((b, j) => {
+            b.classList.toggle('on', j === idx);
+            if (j === idx) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+            else b.removeAttribute('aria-current');
+        });
+    }
+    function view(al, i) {
+        cur = al;
+        document.getElementById('lb-title').textContent = al.title;
+        strip.innerHTML = al.photos.map((ph, j) => `<button data-j="${j}" aria-label="photo ${j + 1}">${media(src(al, ph.file), '')}</button>`).join('');
+        lb.showModal();
+        show(i);
+    }
+    document.getElementById('lb-prev').addEventListener('click', () => show(idx - 1));
+    document.getElementById('lb-next').addEventListener('click', () => show(idx + 1));
+    document.getElementById('lb-x').addEventListener('click', () => lb.close());
+    strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.j); });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); }); // click on the dark backdrop
+    lb.addEventListener('close', () => { document.getElementById('lb-media').innerHTML = ''; }); // stops a playing video
+    lb.addEventListener('keydown', e => {
+        if (e.target.tagName === 'VIDEO') return; // arrows seek inside a focused video
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+    });
     albums.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     list();
 }
@@ -371,6 +520,91 @@ if ('speechSynthesis' in window) sayBtn.addEventListener('click', () => {
     speechSynthesis.speak(u);
 });
 else sayBtn.hidden = true;
+
+// served by the spotify-setup api in the MilkWatcher/rean repo
+const SPOTIFY_API = 'https://spotify-now-playing-delta-sepia.vercel.app/api/now-playing';
+function setPlayer(state, title, artist, url, art) {
+    document.getElementById('mp3').classList.toggle('playing', state === 'playing');
+    document.getElementById('mp3-state').textContent = { playing: '▶ playing', paused: '❚❚ paused', stopped: '■ stopped', offline: '■ offline' }[state];
+    const img = document.getElementById('mp3-art');
+    img.hidden = !safeUrl(art);
+    if (!img.hidden) img.src = art;
+    const open = document.getElementById('mp3-open');
+    if (safeUrl(url)) open.href = url; else open.removeAttribute('href'); // no href: not clickable
+    // long names scroll across the screen like an lcd
+    [['mp3-title', title], ['mp3-artist', artist]].forEach(([id, text]) => {
+        const el = document.getElementById(id), box = el.closest('.marquee');
+        el.textContent = text || '';
+        box.classList.remove('scroll');
+        if (box.scrollWidth > box.clientWidth) box.classList.add('scroll');
+    });
+}
+async function updateSpotify() {
+    try {
+        const d = await loadJson(SPOTIFY_API);
+        if (d.track) setPlayer(d.playing ? 'playing' : 'paused', d.track, d.artist, d.url, d.albumArt);
+        else setPlayer('stopped', 'nothing rn', '', '', '');
+        document.getElementById('recent-tracks').innerHTML = (d.recent || []).map(t => {
+            const url = safeUrl(t.url), name = esc(t.track);
+            return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${name}</a>` : name} <span class="muted">by ${esc(t.artist)}</span></li>`;
+        }).join('');
+    } catch (e) {
+        setPlayer('offline', 'couldn\'t reach spotify', '', '', '');
+    }
+}
+updateSpotify();
+setInterval(() => document.hidden || updateSpotify(), 30000);
+
+// busy dots come from a public google calendar shared as "see only free/busy".
+// key: a browser API key restricted to sojumilk.ie and the Google Calendar API
+const GCAL = { id: '', key: '' };
+const calMonth = new Date();
+calMonth.setDate(1);
+function renderCal(busy) {
+    const y = calMonth.getFullYear(), m = calMonth.getMonth(), now = new Date();
+    document.getElementById('cal-month').textContent = calMonth.toLocaleDateString('en-IE', { month: 'long', year: 'numeric' }).toLowerCase();
+    const cells = Array((new Date(y, m, 1).getDay() + 6) % 7).fill('<td></td>'); // monday first
+    for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+        const today = y === now.getFullYear() && m === now.getMonth() && d === now.getDate();
+        cells.push(`<td${today ? ' class="today" aria-current="date"' : ''}>${d}${busy.has(d) ? '<i class="dot"></i><span class="vh">busy</span>' : ''}</td>`);
+    }
+    while (cells.length % 7) cells.push('<td></td>');
+    document.getElementById('cal-days').innerHTML = cells.map((c, i) => (i % 7 ? '' : '<tr>') + c).join('');
+}
+// days of month m (0-11) of year y that an event touches; all-day end dates are exclusive
+// shortcut: uses the visitor's time zone, so late events can land a day off abroad; use Europe/Dublin if that matters
+function busyDays(items, y, m) {
+    const at = t => t.dateTime ? new Date(t.dateTime) : new Date(t.date + 'T00:00');
+    const busy = new Set();
+    for (const ev of items) {
+        const start = at(ev.start), last = Math.max(start, at(ev.end) - 1);
+        for (const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()); d <= last; d.setDate(d.getDate() + 1))
+            if (d.getFullYear() === y && d.getMonth() === m) busy.add(d.getDate());
+    }
+    return busy;
+}
+async function loadCal() {
+    renderCal(new Set());
+    if (!GCAL.id || !GCAL.key) return;
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    const note = document.getElementById('cal-note');
+    try {
+        // fields: only start/end leave google, never titles or places
+        const q = new URLSearchParams({ key: GCAL.key, timeMin: new Date(y, m, 1).toISOString(), timeMax: new Date(y, m + 1, 1).toISOString(),
+            singleEvents: 'true', maxResults: '250', fields: 'items(start,end)' });
+        const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(GCAL.id)}/events?${q}`);
+        if (!res.ok) throw new Error(res.status);
+        const { items = [] } = await res.json();
+        if (y !== calMonth.getFullYear() || m !== calMonth.getMonth()) return; // user moved on to another month
+        renderCal(busyDays(items, y, m));
+        note.innerHTML = '<i class="dot"></i> = busy';
+    } catch (e) {
+        note.textContent = 'couldn\'t reach google calendar';
+    }
+}
+document.getElementById('cal-prev').addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() - 1); loadCal(); });
+document.getElementById('cal-next').addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() + 1); loadCal(); });
+loadCal();
 
 loadJson('data/portfolio.json')
     .then(data => { renderProjects(data.projects); renderGraph(data); })
