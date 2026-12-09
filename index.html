@@ -70,29 +70,29 @@
         #lb-strip button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: 0.6; }
         #lb-strip button.on { border-color: #1565c0; opacity: 1; }
         #lb-strip img, #lb-strip video { width: 64px; height: 48px; object-fit: cover; display: block; }
-        /* myspace-style music box: a little radio with a red scrolling display */
-        .radio { padding: 8px; border: 1px solid #000; border-radius: 8px; background: linear-gradient(#5a5a5a, #1c1c1c);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.3); }
-        .radio-screen { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 2px solid #000; border-radius: 3px;
-            background: #140000; box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.9); color: #6b2020; text-transform: uppercase;
+        /* myspace-style music box: a little radio with a scrolling display. ipod white/silver here, black and red in dark mode */
+        .radio { padding: 8px; border: 1px solid #c9c9c9; border-radius: 8px; background: linear-gradient(150deg, #ffffff 0%, #f1f1f1 55%, #dcdcdc 100%);
+            box-shadow: inset 0 1px 1px #fff, inset 0 -2px 4px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.2); }
+        .radio-screen { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 2px solid #1d1d1d; border-radius: 3px;
+            background: linear-gradient(#ffffff, #ececec); box-shadow: 0 0 0 1px #9a9a9a; color: #a9a9a9; text-transform: uppercase;
             font: bold 13px/1.3 "Courier New", Courier, monospace; letter-spacing: 1px; }
         .ticker { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
         #pl-track { display: inline-block; }
         #pl-track span { padding-right: 3em; }
         .radio:not(.playing) #pl-track span + span { display: none; }
-        .radio.playing .radio-screen { color: #ff2a2a; }
+        .radio.playing .radio-screen { color: #1d1d1d; }
         /* two copies of the text, shifted by one copy's width: the loop has no seam */
         .radio.playing #pl-track { animation: ticker 12s linear infinite; }
         @keyframes ticker { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         @media (prefers-reduced-motion: reduce) { .radio.playing #pl-track { animation: none; } }
         #pl-time { flex-shrink: 0; font-size: 10px; }
         .radio-buttons { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
-        .radio-buttons button { width: 26px; height: 18px; padding: 0; border: 1px solid #000; border-radius: 2px; color: #222; cursor: pointer;
-            font: 8px Verdana, Tahoma, sans-serif; letter-spacing: -1px; background: linear-gradient(#f2f2f2, #a9a9a9); }
-        .radio-buttons button:active { background: linear-gradient(#a9a9a9, #f2f2f2); }
-        #pl-seek { flex: 1; min-width: 0; height: 12px; margin: 0 4px; accent-color: #ff2a2a; }
+        .radio-buttons button { width: 26px; height: 18px; padding: 0; border: 1px solid #cfcfcf; border-radius: 2px; color: #8a8a8a; cursor: pointer;
+            font: 8px Verdana, Tahoma, sans-serif; letter-spacing: -1px; background: linear-gradient(#fafafa, #e4e4e4); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); }
+        .radio-buttons button:active { background: linear-gradient(#e4e4e4, #fafafa); }
+        #pl-seek { flex: 1; min-width: 0; height: 12px; margin: 0 4px; accent-color: #7a7a7a; }
         #pl-mute { font-size: 13px; line-height: 1; letter-spacing: 0; }
-        #pl-vol { width: 60px; flex-shrink: 0; height: 12px; margin: 0; accent-color: #ff2a2a; }
+        #pl-vol { width: 60px; flex-shrink: 0; height: 12px; margin: 0; accent-color: #7a7a7a; }
         .pl-toggle summary { margin-top: 6px; cursor: pointer; font-size: 0.85rem; color: #1565c0; }
         .dark .pl-toggle summary { color: #6699ff; }
         .pl-toggle[open] .pl-show, .pl-toggle:not([open]) .pl-hide { display: none; }
@@ -159,6 +159,12 @@
         .dark button.cell:hover { background: #333; }
         .dark #lb-strip button.on { border-color: #cc0000; }
         .dark .radio, .dark .radio-screen, .dark .radio-buttons button { border-color: #000; }
+        .dark .radio { background: linear-gradient(#5a5a5a, #1c1c1c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.3); }
+        .dark .radio-screen { background: #140000; box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.9); color: #6b2020; }
+        .dark .radio.playing .radio-screen { color: #ff2a2a; }
+        .dark .radio-buttons button { color: #222; background: linear-gradient(#f2f2f2, #a9a9a9); }
+        .dark .radio-buttons button:active { background: linear-gradient(#a9a9a9, #f2f2f2); }
+        .dark #pl-seek, .dark #pl-vol { accent-color: #ff2a2a; }
         .dark .playlist button[aria-current]::before { color: #ff4444; }
         .dark .playlist button:hover { background: #333; }
         .dark .playlist button[aria-current] { background: #262626; }
@@ -173,7 +179,8 @@
         .dark #graph line.on { stroke: #ddd; }
     </style>
     <script>
-        try { if ((localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+        // light by default; dark only once the visitor picks it with the button
+        try { if (localStorage.theme === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
 </head>
 <body>
@@ -294,14 +301,14 @@
                             <button id="pl-next" aria-label="next song">&#9654;&#9654;</button>
                             <input type="range" id="pl-seek" min="0" max="0" step="any" value="0" aria-label="song position">
                             <button id="pl-mute" aria-label="mute" aria-pressed="false">&#128266;</button>
-                            <input type="range" id="pl-vol" min="0" max="1" step="0.05" value="1" aria-label="volume">
+                            <input type="range" id="pl-vol" min="0" max="1" step="0.05" value="0.2" aria-label="volume">
                         </div>
                     </div>
                     <details class="pl-toggle">
                         <summary><span class="pl-show">show playlist</span><span class="pl-hide">hide playlist</span> <span class="muted" id="pl-count"></span></summary>
                         <ol class="playlist" id="pl-list"></ol>
                     </details>
-                    <audio id="pl-audio" preload="metadata"></audio>
+                    <audio id="pl-audio" preload="auto"></audio>
                 </div>
             </div>
 
@@ -526,45 +533,68 @@ if ('speechSynthesis' in window) sayBtn.addEventListener('click', () => {
 else sayBtn.hidden = true;
 
 // music box: songs come from data/playlist.json, built from audio/ by build-playlist.js.
-// the first one is loaded, not autoplayed: browsers block that
-function musicBox(PLAYLIST) {
+// a song's "modes" (["light"], ["dark"], or [] for neither) picks the theme it plays in; no "modes" = both.
+// it starts by itself at 20% volume; browsers only allow that after the visitor's first click or keypress on the page
+function musicBox(all) {
     const $ = id => document.getElementById(id);
     const audio = $('pl-audio'), radio = $('radio'), track = $('pl-track'), time = $('pl-time'), seek = $('pl-seek'), list = $('pl-list');
-    const play = $('pl-play'), buttons = ['pl-prev', 'pl-play', 'pl-stop', 'pl-next'].map($);
-    if (!PLAYLIST.length) { track.textContent = 'no songs yet'; [...buttons, seek].forEach(b => b.disabled = true); return; }
+    const play = $('pl-play'), controls = [...['pl-prev', 'pl-play', 'pl-stop', 'pl-next'].map($), seek];
     const name = s => [s.artist, s.title].filter(Boolean).join(' - ');
     const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
     const start = () => audio.play().catch(() => {}); // a failed load is reported by the error event
-    let cur = 0;
-    // the display: scrolls red while playing, sits still and dim otherwise
+    let songs = [], cur = 0, autoplay = true; // autoplay: off once the visitor uses the radio themselves
+    audio.volume = 0.2;
+    // the display: scrolls while playing, sits still and dim otherwise
     function screen() {
-        const s = PLAYLIST[cur], playing = !audio.paused;
+        if (!songs.length) { radio.classList.remove('playing'); track.textContent = 'no songs yet'; return; }
+        const s = songs[cur], playing = !audio.paused;
         const text = playing ? `now playing: ${name(s)}` : audio.currentTime > 0 ? '\u275A\u275A paused' : '\u25A0 stopped';
         radio.classList.toggle('playing', playing);
         track.innerHTML = `<span>${esc(text)}</span><span aria-hidden="true">${esc(text)}</span>`;
     }
     function load(i) {
-        cur = (i + PLAYLIST.length) % PLAYLIST.length;
-        audio.src = 'audio/' + encodeURIComponent(PLAYLIST[cur].file);
+        cur = (i + songs.length) % songs.length;
+        audio.src = 'audio/' + encodeURIComponent(songs[cur].file);
         list.querySelectorAll('button').forEach((b, j) => j === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
         screen();
     }
+    // the theme's own songs; if music was on, the new theme's first song carries on playing
+    function useTheme() {
+        const mode = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        const was = !audio.paused;
+        audio.pause();
+        songs = all.filter(s => !s.modes || s.modes.includes(mode));
+        $('pl-count').textContent = `(${songs.length} song${songs.length === 1 ? '' : 's'})`;
+        list.innerHTML = songs.map((s, i) => `<li><button data-i="${i}">${esc(name(s))}</button></li>`).join('');
+        controls.forEach(c => c.disabled = !songs.length);
+        if (!songs.length) { audio.removeAttribute('src'); time.textContent = '0:00'; screen(); return; }
+        load(0);
+        if (was || autoplay) start();
+    }
     const skip = d => { const was = !audio.paused; load(cur + d); if (was) start(); };
+    // blocked autoplay: start on the first click or keypress outside the radio's own buttons
+    const unlock = e => {
+        if (e.target.closest('.radio-buttons, #pl-list')) return; // the button's own action wins
+        document.removeEventListener('pointerdown', unlock);
+        document.removeEventListener('keydown', unlock);
+        if (autoplay && audio.paused && songs.length) start();
+    };
+    document.addEventListener('pointerdown', unlock);
+    document.addEventListener('keydown', unlock);
+    const userAction = fn => e => { autoplay = false; fn(e); };
     const showTime = () => { seek.value = audio.currentTime; time.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; };
-    $('pl-count').textContent = `(${PLAYLIST.length} song${PLAYLIST.length === 1 ? '' : 's'})`;
-    list.innerHTML = PLAYLIST.map((s, i) => `<li><button data-i="${i}">${esc(name(s))}</button></li>`).join('');
-    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { load(+b.dataset.i); start(); } });
-    play.addEventListener('click', () => audio.paused ? start() : audio.pause());
-    $('pl-stop').addEventListener('click', () => { audio.pause(); audio.currentTime = 0; screen(); });
-    $('pl-prev').addEventListener('click', () => skip(-1));
-    $('pl-next').addEventListener('click', () => skip(1));
+    list.addEventListener('click', userAction(e => { const b = e.target.closest('button'); if (b) { load(+b.dataset.i); start(); } }));
+    play.addEventListener('click', userAction(() => audio.paused ? start() : audio.pause()));
+    $('pl-stop').addEventListener('click', userAction(() => { audio.pause(); audio.currentTime = 0; screen(); }));
+    $('pl-prev').addEventListener('click', userAction(() => skip(-1)));
+    $('pl-next').addEventListener('click', userAction(() => skip(1)));
     seek.addEventListener('input', () => { audio.currentTime = seek.value; });
     audio.addEventListener('loadedmetadata', () => { seek.max = audio.duration; showTime(); });
     audio.addEventListener('timeupdate', showTime);
     const mute = $('pl-mute'), vol = $('pl-vol');
     mute.addEventListener('click', () => {
         audio.muted = !audio.muted;
-        if (!audio.muted && audio.volume === 0) audio.volume = 0.5; // slider was dragged to 0: unmute must be audible
+        if (!audio.muted && audio.volume === 0) audio.volume = 0.2; // slider was dragged to 0: unmute must be audible
     });
     vol.addEventListener('input', () => { audio.volume = vol.value; audio.muted = vol.value == 0; });
     audio.addEventListener('volumechange', () => {
@@ -575,9 +605,10 @@ function musicBox(PLAYLIST) {
     });
     audio.addEventListener('play', () => { play.innerHTML = '&#10074;&#10074;'; play.setAttribute('aria-label', 'pause'); screen(); });
     audio.addEventListener('pause', () => { play.innerHTML = '&#9654;'; play.setAttribute('aria-label', 'play'); screen(); });
-    audio.addEventListener('ended', () => { if (cur < PLAYLIST.length - 1) { load(cur + 1); start(); } else { audio.currentTime = 0; screen(); } });
-    audio.addEventListener('error', () => { radio.classList.remove('playing'); track.textContent = 'couldn\'t load this song'; });
-    load(0);
+    audio.addEventListener('ended', () => { if (cur < songs.length - 1) { load(cur + 1); start(); } else { audio.currentTime = 0; screen(); } });
+    audio.addEventListener('error', () => { if (songs.length) { radio.classList.remove('playing'); track.textContent = 'couldn\'t load this song'; } });
+    new MutationObserver(useTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    useTheme();
 }
 loadJson('data/playlist.json').then(musicBox).catch(() => musicBox([]));
 

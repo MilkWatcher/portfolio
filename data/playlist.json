@@ -2,16 +2,23 @@
   {
     "file": "Poison the Well - Nerdy.mp3",
     "artist": "Poison the Well",
-    "title": "Nerdy"
+    "title": "Nerdy",
+    "modes": [
+      "dark"
+    ]
   },
   {
     "file": "requiem for you - cannot get over you.mp3",
     "artist": "requiem for you",
-    "title": "cannot get over you"
+    "title": "cannot get over you",
+    "modes": []
   },
-    {
+  {
     "file": "Adele - Chasing Pavements.mp3",
     "artist": "Adele",
-    "title": "Chasing Pavements"
+    "title": "Chasing Pavements",
+    "modes": [
+      "light"
+    ]
   }
 ]

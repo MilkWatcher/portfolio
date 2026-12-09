@@ -2,6 +2,7 @@
 // Run: node build-playlist.js before you push (GitHub Pages has no build step)
 // Name files "Artist - Title.mp3". Order and names you change in playlist.json are kept on re-run;
 // new songs go to the end, deleted ones drop out.
+// Add "modes": ["light"] or ["dark"] to a song to play it only in that theme ([] = hidden).
 const fs = require('fs');
 const path = require('path');
 
