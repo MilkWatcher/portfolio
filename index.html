@@ -7,6 +7,13 @@
     <meta property="og:title" content="rean's page">
     <meta property="og:description" content="software dev student at SETU. projects, trips, and stuff i know">
     <meta property="og:url" content="https://sojumilk.ie/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://sojumilk.ie/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="photos/IMG_2307.png">
+    <link rel="apple-touch-icon" href="photos/IMG_2307.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Verdana, Tahoma, sans-serif; background: #fff; color: #000; padding: 20px; font-size: 13px; }
@@ -52,23 +59,57 @@
         #graph line { stroke: #ccc; }
         #graph line.on { stroke: #000; stroke-width: 1.5; }
         #skill-info { margin-top: 8px; min-height: 3em; }
-        @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .contact a:first-child { grid-column: 1 / -1; }
+        @media (max-width: 760px) {
+            body { padding: 10px; }
+            .cols { grid-template-columns: minmax(0, 1fr); }
+            /* phones: flatten both columns so photos sit near the top */
+            .col { display: contents; }
+            #me { order: -3; } #contact { order: -2; } #trips { order: -1; }
+            #details, #skills { order: 1; }
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+        #theme { font: 11px Verdana, Tahoma, sans-serif; margin-left: 8px; padding: 1px 6px; cursor: pointer; }
+        /* dark mode: class on <html>, set before paint by the script below */
+        .dark { color-scheme: dark; }
+        .dark body { background: #111; color: #ddd; }
+        .dark * { border-color: #444; }
+        .dark .topbar, .dark .box > h2 { border-bottom-color: #cc0000; }
+        .dark a { color: #6699ff; }
+        .dark a:visited { color: #9999ff; }
+        .dark .topbar a { color: #fff; }
+        .dark .box > h2 { background: #222; }
+        .dark .label, .dark .details td:first-child, .dark .avatar { color: #ff4444; }
+        .dark th, .dark .avatar, .dark .cell, .dark #graph { background: #1a1a1a; }
+        .dark .details td:first-child, .dark tr.hl td { background: #262626; }
+        .dark button.cell:hover, .dark a.cell:hover { background: #333; }
+        .dark .cell .folder { background: #111; }
+        .dark .stack { color: #aaa; }
+        .dark .muted { color: #999; }
+        .dark #graph .node circle { fill: #111; stroke: #ddd; }
+        .dark #graph text { fill: #ddd; }
+        .dark #graph line { stroke: #333; }
+        .dark #graph line.on { stroke: #ddd; }
     </style>
+    <script>
+        try { if ((localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
 </head>
 <body>
 <div class="wrap">
     <div class="topbar">
         <b>sojumilk.ie</b>
-        <span><a href="#projects">projects</a> | <a href="#trips">trips</a> | <a href="https://github.com/MilkWatcher" target="_blank" rel="noopener">github</a></span>
+        <span><a href="#projects">projects</a> | <a href="#trips">trips</a> | <a href="https://github.com/MilkWatcher" target="_blank" rel="noopener">github</a><button id="theme" aria-pressed="false">dark mode</button></span>
     </div>
 
     <div class="cols">
         <div class="col">
-            <div class="box">
+            <div class="box" id="me">
                 <div class="in">
                     <h1 style="text-align:left;margin:0 0 10px">rean</h1>
                     <div class="profile">
-                        <div class="avatar" aria-hidden="true">:D</div>
+                        <div class="avatar"><img src="photos/IMG_2307.png" alt="rean"></div>
                         <div>
                             <p>"welcome to my page &lt;&gt;&lt;"</p>
                             <p>20 years old<br>filipino-irish<br>software dev @ SETU</p>
@@ -77,9 +118,10 @@
                 </div>
             </div>
 
-            <div class="box">
+            <div class="box" id="contact">
                 <h2>contacting rean</h2>
                 <div class="contact">
+                    <a href="https://www.instagram.com/rean.mov/" target="_blank" rel="noopener">instagram @rean.mov</a>
                     <a href="https://github.com/MilkWatcher" target="_blank" rel="noopener">github</a>
                     <a href="https://www.youtube.com/@milkwatcher" target="_blank" rel="noopener">youtube</a>
                     <a href="https://www.twitch.tv/s0jumilk" target="_blank" rel="noopener">twitch</a>
@@ -87,7 +129,7 @@
                 </div>
             </div>
 
-            <div class="box">
+            <div class="box" id="details">
                 <h2>rean's details</h2>
                 <table class="details">
                     <tr><td>status</td><td>taken &lt;3</td></tr>
@@ -98,7 +140,7 @@
                 </table>
             </div>
 
-            <div class="box">
+            <div class="box" id="skills">
                 <h2>rean's skill web</h2>
                 <div class="in">
                     <svg id="graph" viewBox="-45 0 390 270" role="group" aria-label="skills graph. select a skill to see where i used it"></svg>
@@ -251,6 +293,15 @@ function renderAlbums(albums) {
     albums.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     list();
 }
+
+const themeBtn = document.getElementById('theme');
+const showTheme = () => themeBtn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark'));
+themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.theme = dark ? 'dark' : 'light'; } catch (e) {}
+    showTheme();
+});
+showTheme();
 
 loadJson('data/portfolio.json')
     .then(data => { renderProjects(data.projects); renderGraph(data); })
