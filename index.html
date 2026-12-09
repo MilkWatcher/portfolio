@@ -69,35 +69,44 @@
         #lb-strip button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: 0.6; }
         #lb-strip button.on { border-color: #1565c0; opacity: 1; }
         #lb-strip img, #lb-strip video { width: 64px; height: 48px; object-fit: cover; display: block; }
-        .mp3 { width: 230px; margin: 0 auto; padding: 14px 14px 18px; border: 1px solid var(--line); border-radius: 22px;
-            background: linear-gradient(145deg, #f7fbfd, #b9d3e3); box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(0, 0, 0, 0.25); }
-        .mp3-screen { padding: 8px; border: 2px solid #5d7f93; border-radius: 6px; font: 12px/1.4 monospace; color: #0d2a3a;
-            background: linear-gradient(#d4ebf4, #a9cfe0); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25); }
-        .mp3-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; text-transform: uppercase; font-size: 10px; }
-        .mp3-track { display: flex; gap: 8px; align-items: center; min-height: 40px; }
-        #mp3-art { width: 40px; height: 40px; border: 1px solid #5d7f93; flex-shrink: 0; }
+        /* ipod classic: white in light mode, black in dark mode */
+        .mp3 { width: 210px; margin: 0 auto; padding: 16px 16px 22px; border-radius: 26px; border: 1px solid #c9c9c9;
+            background: linear-gradient(150deg, #ffffff 0%, #f1f1f1 55%, #dcdcdc 100%);
+            box-shadow: inset 0 1px 1px #fff, inset 0 -2px 4px rgba(0, 0, 0, 0.08), 0 10px 24px rgba(0, 0, 0, 0.35); }
+        .mp3-screen { height: 134px; display: flex; flex-direction: column; overflow: hidden; border: 3px solid #1d1d1d; border-radius: 4px;
+            background: #fff; color: #000; font: 11px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 0 0 1px #9a9a9a; }
+        .mp3-top { position: relative; padding: 2px 6px; text-align: center; font-weight: bold; font-size: 10px;
+            background: linear-gradient(#fdfdfd, #d4d4d4); border-bottom: 1px solid #a8a8a8; }
+        .batt { position: absolute; right: 6px; top: 4px; width: 16px; height: 7px; border: 1px solid #444; border-radius: 1px;
+            background: linear-gradient(90deg, #6ccf4a 80%, transparent 80%); }
+        .batt::after { content: ''; position: absolute; right: -3px; top: 1px; width: 2px; height: 3px; background: #444; }
+        .mp3-track { flex: 1; display: flex; gap: 8px; align-items: center; padding: 6px; }
+        .art { position: relative; width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #a9a9a9; background: linear-gradient(#f3f3f3, #d0d0d0); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); }
+        #mp3-art { position: absolute; inset: 0; width: 100%; height: 100%; }
         .mp3-text { min-width: 0; flex: 1; }
         #mp3-title { font-weight: bold; }
+        #mp3-artist, #mp3-album { color: #555; }
         .marquee { overflow: hidden; white-space: nowrap; }
         .marquee.scroll > span { display: inline-block; padding-left: 100%; animation: marquee 9s linear infinite; }
         @keyframes marquee { to { transform: translateX(-100%); } }
-        .eq i { display: inline-block; width: 3px; height: 11px; margin-left: 1px; background: currentColor; transform: scaleY(0.25); transform-origin: bottom; }
-        .mp3.playing .eq i { animation: eq 0.7s ease-in-out infinite alternate; }
-        .mp3.playing .eq i:nth-child(2) { animation-delay: -0.3s; }
-        .mp3.playing .eq i:nth-child(3) { animation-delay: -0.5s; }
-        .mp3.playing .eq i:nth-child(4) { animation-delay: -0.15s; }
-        @keyframes eq { to { transform: scaleY(1); } }
-        @media (prefers-reduced-motion: reduce) { .marquee.scroll > span, .mp3.playing .eq i { animation: none; padding-left: 0; } }
-        .wheel { position: relative; width: 124px; height: 124px; margin: 16px auto 0; border: 1px solid #9bbbd0; border-radius: 50%;
-            background: linear-gradient(#fff, #d7e7f1); box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.12); color: #5d7f93; font: bold 10px Verdana, Tahoma, sans-serif; }
+        /* spotify gives no song position, so the bar only sweeps while playing */
+        .prog { height: 6px; margin: 0 8px 8px; border: 1px solid #8a8a8a; background: linear-gradient(#fff, #e6e6e6); overflow: hidden; }
+        .prog i { display: block; height: 100%; width: 0; background: linear-gradient(#9cc7f2, #2f7bd8); }
+        .mp3.playing .prog i { width: 35%; animation: sweep 2.4s ease-in-out infinite alternate; }
+        @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+        @media (prefers-reduced-motion: reduce) { .marquee.scroll > span, .mp3.playing .prog i { animation: none; padding-left: 0; } }
+        .wheel { position: relative; width: 150px; height: 150px; margin: 20px auto 0; border-radius: 50%; border: 1px solid #cfcfcf;
+            background: linear-gradient(#fafafa, #ececec); box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(0, 0, 0, 0.06);
+            color: #a6a6a6; font: bold 11px "Helvetica Neue", Helvetica, Arial, sans-serif; }
         .wheel > span { position: absolute; }
-        .w-menu { top: 9px; left: 0; right: 0; text-align: center; }
-        .w-play { bottom: 9px; left: 0; right: 0; text-align: center; }
-        .w-prev, .w-next { top: 50%; transform: translateY(-50%); }
-        .w-prev { left: 9px; } .w-next { right: 9px; }
-        #mp3-open { position: absolute; inset: 38px; border: 1px solid #9bbbd0; border-radius: 50%; background: linear-gradient(#eef6fb, #c3dbe9); }
-        #mp3-open[href]:hover { background: linear-gradient(#c3dbe9, #eef6fb); }
-        #recent-tracks { margin-top: 10px; }
+        .w-menu { top: 12px; left: 0; right: 0; text-align: center; letter-spacing: 1px; }
+        .w-play { bottom: 11px; left: 0; right: 0; text-align: center; font-size: 9px; }
+        .w-prev, .w-next { top: 50%; transform: translateY(-50%); font-size: 9px; letter-spacing: -2px; }
+        .w-prev { left: 12px; } .w-next { right: 14px; }
+        #mp3-open { position: absolute; inset: 49px; border-radius: 50%; border: 1px solid #d0d0d0;
+            background: linear-gradient(#f2f2f2, #fdfdfd); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+        #mp3-open[href]:hover { background: linear-gradient(#e6e6e6, #f7f7f7); }
         .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
         .cal-head button { font: inherit; padding: 0 8px; cursor: pointer; }
         .cal { table-layout: fixed; }
@@ -127,7 +136,7 @@
             /* phones: flatten both columns so photos sit near the top */
             .col { display: contents; }
             #me { order: -3; } #contact { order: -2; } #trips { order: -1; }
-            #details, #skills, #vsrg { order: 1; }
+            #details, #calendar, #skills, #vsrg, #spotify { order: 1; }
             .grid { grid-template-columns: 1fr 1fr; }
         }
         #theme, #say { font: 11px Verdana, Tahoma, sans-serif; margin-left: 8px; padding: 1px 6px; cursor: pointer; }
@@ -153,11 +162,13 @@
         .dark .details td:first-child, .dark tr.hl td { background: #262626; }
         .dark button.cell:hover { background: #333; }
         .dark #lb-strip button.on { border-color: #cc0000; }
-        .dark .mp3 { background: linear-gradient(145deg, #3a3a3a, #111); box-shadow: inset 0 1px 0 #555, 0 3px 8px rgba(0, 0, 0, 0.6); }
-        .dark .mp3-screen { background: linear-gradient(#1d0d0d, #0b0505); color: #ff4444; }
-        .dark .wheel { background: linear-gradient(#2c2c2c, #151515); color: #888; }
-        .dark #mp3-open { background: linear-gradient(#262626, #1a1a1a); border-color: #444; }
-        .dark #mp3-art { border-color: #444; }
+        .dark .mp3 { border-color: #000; background: linear-gradient(150deg, #3b3b3b 0%, #1b1b1b 55%, #0a0a0a 100%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 10px 24px rgba(0, 0, 0, 0.8); }
+        .dark .mp3-screen { border-color: #000; box-shadow: 0 0 0 1px #333; }
+        .dark .mp3-top { border-color: #a8a8a8; }
+        .dark .prog { border-color: #8a8a8a; }
+        .dark .wheel { border-color: #000; background: linear-gradient(#262626, #161616); color: #7a7a7a; box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08); }
+        .dark #mp3-open { border-color: #000; background: linear-gradient(#1e1e1e, #2c2c2c); }
         .dark #mp3-open[href]:hover { background: #333; }
         .dark .cal td.today { background: #cc0000; }
         .dark .dot { background: #ff4444; }
@@ -208,30 +219,15 @@
                 </div>
             </div>
 
-            <div class="box" id="spotify">
-                <h2>rean is listening to</h2>
-                <div class="in">
-                    <div class="mp3" id="mp3">
-                        <div class="mp3-screen" aria-live="polite">
-                            <div class="mp3-top"><span id="mp3-state">loading...</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-                            <div class="mp3-track">
-                                <img id="mp3-art" alt="" hidden>
-                                <div class="mp3-text">
-                                    <div class="marquee"><span id="mp3-title">...</span></div>
-                                    <div class="marquee"><span id="mp3-artist"></span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="wheel">
-                            <span class="w-menu" aria-hidden="true">menu</span>
-                            <span class="w-prev" aria-hidden="true">&#9664;&#9664;</span>
-                            <span class="w-next" aria-hidden="true">&#9654;&#9654;</span>
-                            <span class="w-play" aria-hidden="true">&#9654;&#10074;&#10074;</span>
-                            <a id="mp3-open" target="_blank" rel="noopener" aria-label="open the song on spotify"></a>
-                        </div>
-                    </div>
-                    <ul id="recent-tracks" class="goals"></ul>
-                </div>
+            <div class="box" id="details">
+                <h2>rean's details</h2>
+                <table class="details">
+                    <tr><td>status</td><td>yearning for a summer internship</td></tr>
+                    <tr><td>school</td><td>BSc Software Dev, SETU Carlow (2026)</td></tr>
+                    <tr><td>into</td><td>cybersec, ui/ux, rhythm games (osu!mania, etterna, stepmaniax)</td></tr>
+                    <tr><td>aka</td><td>sojumilk, milkwatcher</td></tr>
+                    <tr><td>birthday</td><td>23.08.2006</td></tr>
+                </table>
             </div>
 
             <div class="box" id="calendar">
@@ -248,17 +244,6 @@
                     </table>
                     <p class="muted" id="cal-note"><i class="dot"></i> = busy</p>
                 </div>
-            </div>
-
-            <div class="box" id="details">
-                <h2>rean's details</h2>
-                <table class="details">
-                    <tr><td>status</td><td>yearning for a summer internship</td></tr>
-                    <tr><td>school</td><td>BSc Software Dev, SETU Carlow (2026)</td></tr>
-                    <tr><td>into</td><td>cybersec, ui/ux, rhythm games (osu!mania, etterna, stepmaniax)</td></tr>
-                    <tr><td>aka</td><td>sojumilk, milkwatcher</td></tr>
-                    <tr><td>birthday</td><td>23.08.2006</td></tr>
-                </table>
             </div>
 
             <div class="box" id="skills">
@@ -283,6 +268,30 @@
                 </table>
                 <div class="in"><span class="muted">4k etterna ratings from before the wipe. live stats on my <a href="https://osu.ppy.sh/users/13794811" target="_blank" rel="noopener">osu! profile</a>.</span></div>
             </div>
+
+            <section id="spotify" aria-label="rean is listening to">
+                <div class="mp3" id="mp3">
+                    <div class="mp3-screen">
+                        <div class="mp3-top"><span id="mp3-state">loading...</span><i class="batt" aria-hidden="true"></i></div>
+                        <div class="mp3-track">
+                            <div class="art" aria-hidden="true">&#9835;<img id="mp3-art" alt="" hidden></div>
+                            <div class="mp3-text">
+                                <div class="marquee"><span id="mp3-title">...</span></div>
+                                <div class="marquee"><span id="mp3-artist"></span></div>
+                                <div class="marquee"><span id="mp3-album"></span></div>
+                            </div>
+                        </div>
+                        <div class="prog" aria-hidden="true"><i></i></div>
+                    </div>
+                    <div class="wheel">
+                        <span class="w-menu" aria-hidden="true">MENU</span>
+                        <span class="w-prev" aria-hidden="true">&#9664;&#9664;</span>
+                        <span class="w-next" aria-hidden="true">&#9654;&#9654;</span>
+                        <span class="w-play" aria-hidden="true">&#9654;&#10074;&#10074;</span>
+                        <a id="mp3-open" target="_blank" rel="noopener" aria-label="open the song on spotify"></a>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div class="col">
@@ -354,6 +363,7 @@
     </div>
 </dialog>
 
+<script src="calendar.js"></script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = u => /^(https?:\/\/|[\w-]+\/)/.test(u || '') ? u : '';
@@ -523,16 +533,16 @@ else sayBtn.hidden = true;
 
 // served by the spotify-setup api in the MilkWatcher/rean repo
 const SPOTIFY_API = 'https://spotify-now-playing-delta-sepia.vercel.app/api/now-playing';
-function setPlayer(state, title, artist, url, art) {
+function setPlayer(state, title, artist, album, url, art) {
     document.getElementById('mp3').classList.toggle('playing', state === 'playing');
-    document.getElementById('mp3-state').textContent = { playing: '▶ playing', paused: '❚❚ paused', stopped: '■ stopped', offline: '■ offline' }[state];
+    document.getElementById('mp3-state').textContent = { playing: '▶ Now Playing', paused: '❚❚ Paused', stopped: 'Not Playing', offline: 'Offline' }[state];
     const img = document.getElementById('mp3-art');
     img.hidden = !safeUrl(art);
     if (!img.hidden) img.src = art;
     const open = document.getElementById('mp3-open');
     if (safeUrl(url)) open.href = url; else open.removeAttribute('href'); // no href: not clickable
     // long names scroll across the screen like an lcd
-    [['mp3-title', title], ['mp3-artist', artist]].forEach(([id, text]) => {
+    [['mp3-title', title], ['mp3-artist', artist], ['mp3-album', album]].forEach(([id, text]) => {
         const el = document.getElementById(id), box = el.closest('.marquee');
         el.textContent = text || '';
         box.classList.remove('scroll');
@@ -542,14 +552,10 @@ function setPlayer(state, title, artist, url, art) {
 async function updateSpotify() {
     try {
         const d = await loadJson(SPOTIFY_API);
-        if (d.track) setPlayer(d.playing ? 'playing' : 'paused', d.track, d.artist, d.url, d.albumArt);
-        else setPlayer('stopped', 'nothing rn', '', '', '');
-        document.getElementById('recent-tracks').innerHTML = (d.recent || []).map(t => {
-            const url = safeUrl(t.url), name = esc(t.track);
-            return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${name}</a>` : name} <span class="muted">by ${esc(t.artist)}</span></li>`;
-        }).join('');
+        if (d.track) setPlayer(d.playing ? 'playing' : 'paused', d.track, d.artist, d.album, d.url, d.albumArt);
+        else setPlayer('stopped', 'nothing rn', 'rean isn\'t listening', '', '', '');
     } catch (e) {
-        setPlayer('offline', 'couldn\'t reach spotify', '', '', '');
+        setPlayer('offline', 'couldn\'t reach spotify', '', '', '', '');
     }
 }
 updateSpotify();
@@ -570,18 +576,6 @@ function renderCal(busy) {
     }
     while (cells.length % 7) cells.push('<td></td>');
     document.getElementById('cal-days').innerHTML = cells.map((c, i) => (i % 7 ? '' : '<tr>') + c).join('');
-}
-// days of month m (0-11) of year y that an event touches; all-day end dates are exclusive
-// shortcut: uses the visitor's time zone, so late events can land a day off abroad; use Europe/Dublin if that matters
-function busyDays(items, y, m) {
-    const at = t => t.dateTime ? new Date(t.dateTime) : new Date(t.date + 'T00:00');
-    const busy = new Set();
-    for (const ev of items) {
-        const start = at(ev.start), last = Math.max(start, at(ev.end) - 1);
-        for (const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()); d <= last; d.setDate(d.getDate() + 1))
-            if (d.getFullYear() === y && d.getMonth() === m) busy.add(d.getDate());
-    }
-    return busy;
 }
 async function loadCal() {
     renderCal(new Set());
