@@ -9,29 +9,30 @@
     <meta property="og:url" content="https://sojumilk.ie/">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #fff; color: #000; padding: 20px; font-size: 14px; }
+        body { font-family: Verdana, Tahoma, sans-serif; background: #fff; color: #000; padding: 20px; font-size: 13px; }
         a { color: #0000cc; }
-        a:visited { color: #551a8b; }
+        a:visited { color: #000080; }
         .wrap { max-width: 980px; margin: 0 auto; }
-        .topbar { border: 1px solid #000; padding: 8px 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .topbar { border: 1px solid #000; background: #000; color: #fff; border-bottom: 3px solid #cc0000; padding: 8px 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .topbar b { font-size: 1.1rem; }
+        .topbar a { color: #fff; }
         .cols { display: grid; grid-template-columns: 320px 1fr; gap: 20px; margin-top: 20px; align-items: start; }
         .col { display: grid; gap: 20px; }
         .box { border: 1px solid #000; }
-        .box > h2 { background: #6699cc; color: #fff; font-size: 0.95rem; padding: 4px 8px; text-align: left; margin: 0; }
+        .box > h2 { background: #333; color: #fff; font-size: 0.9rem; border-bottom: 2px solid #cc0000; padding: 4px 8px; text-align: left; margin: 0; }
         .box > .in { padding: 10px; }
-        .label { color: #ff6600; font-weight: bold; }
+        .label { color: #cc0000; font-weight: bold; }
         p { margin: 8px 0; line-height: 1.45; }
         table { border-collapse: collapse; width: 100%; }
         td, th { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: left; }
         th { background: #fafafa; }
-        .details td:first-child { width: 90px; background: #d5e8fb; color: #ff6600; font-weight: bold; }
+        .details td:first-child { width: 90px; background: #eee; color: #cc0000; font-weight: bold; }
         .profile { display: flex; gap: 14px; align-items: center; }
-        .avatar { font-size: 3.2rem; color: #8834D1; border: 1px solid #000; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; background: #fafafa; flex-shrink: 0; }
+        .avatar { font-size: 3.2rem; color: #cc0000; border: 1px solid #000; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; background: #fafafa; flex-shrink: 0; }
         .contact { display: grid; grid-template-columns: 1fr 1fr; }
         .contact a { border: 1px solid #000; margin: -1px 0 0 -1px; padding: 8px; text-align: center; }
         .stack { font-size: 0.85rem; color: #333; }
-        tr.hl td { background: #ffffcc; }
+        tr.hl td { background: #eee; }
         .goals { list-style: none; }
         .goals li { margin: 4px 0; font-family: monospace; font-size: 0.95rem; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
@@ -39,15 +40,15 @@
         .cell img { width: 100%; height: 130px; object-fit: cover; border: 1px solid #000; display: block; margin-bottom: 6px; }
         .cell .folder { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 1px solid #000; background: #fff; margin-bottom: 6px; }
         button.cell { font: inherit; text-align: left; cursor: pointer; width: 100%; }
-        button.cell:hover, a.cell:hover { background: #ffffcc; }
+        button.cell:hover, a.cell:hover { background: #ddd; }
         .muted { color: #666; font-size: 0.85rem; }
         #graph { width: 100%; height: auto; border: 1px solid #000; background: #fafafa; display: block; }
         #graph .node { cursor: pointer; }
         #graph .node circle { fill: #fff; stroke: #000; }
-        #graph .node.on circle { fill: #ff6600; }
+        #graph .node.on circle { fill: #cc0000; }
         #graph .node:focus { outline: none; }
         #graph .node:focus circle { stroke-width: 3; }
-        #graph text { font: 13px Arial, sans-serif; pointer-events: none; }
+        #graph text { font: 13px Verdana, Tahoma, sans-serif; pointer-events: none; }
         #graph line { stroke: #ccc; }
         #graph line.on { stroke: #000; stroke-width: 1.5; }
         #skill-info { margin-top: 8px; min-height: 3em; }
