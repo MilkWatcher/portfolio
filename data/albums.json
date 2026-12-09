@@ -1,10 +1,46 @@
 [
   {
+    "id": "miku expo-ldn 26",
+    "title": "miku expo-ldn 26",
+    "date": "2026-11",
+    "place": "",
+    "photos": [
+      {
+        "file": "IMG_1073.jpg",
+        "caption": ""
+      },
+      {
+        "file": "IMG_1077.jpg",
+        "caption": ""
+      },
+      {
+        "file": "IMG_1090.jpg",
+        "caption": ""
+      },
+      {
+        "file": "IMG_1142.jpg",
+        "caption": ""
+      },
+      {
+        "file": "IMG_1181.jpg",
+        "caption": ""
+      },
+      {
+        "file": "IMG_1236.jpg",
+        "caption": ""
+      },
+      {
+        "file": "fxn_2026-11-12_214744FE44B11C5111.jpg",
+        "caption": ""
+      }
+    ]
+  },
+  {
     "id": "uk 26",
     "title": "uk 26",
     "date": "2026-11",
-    "cover": "fxn_2026-11-15_143412922DCF23BAC8.jpg",
     "place": "",
+    "cover": "fxn_2026-11-15_143412922DCF23BAC8.jpg",
     "photos": [
       {
         "file": "IMG_1566.jpg",

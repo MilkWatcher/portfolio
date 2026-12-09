@@ -5,19 +5,20 @@
     { "id": "dsa", "label": "data algorithms", "desc": "Data structures and algorithms: trees, lists, sorting, and rating systems like Glicko-2." },
     { "id": "js", "label": "javascript", "desc": "Vanilla JS frontends without a build step: dashboards, generators and leaderboards." },
     { "id": "web", "label": "html/css", "desc": "Hand-written static pages hosted on GitHub Pages." },
-    { "id": "node", "label": "node.js", "desc": "Express backends with REST APIs, cookie sessions and file uploads." },
+    { "id": "node", "label": "node.js", "desc": "Express backends with REST APIs, cookie sessions and file uploads, deployed on Fly.io." },
     { "id": "sql", "label": "sql", "desc": "Relational schemas and queries, SQLite through sql.js." },
     { "id": "firebase", "label": "firebase", "desc": "Hosting and backend services for web apps." },
+    { "id": "flutter", "label": "flutter/dart", "desc": "Cross-platform apps in Flutter and Dart with a Firebase backend." },
     { "id": "apis", "label": "apis", "desc": "Using third-party APIs: Spotify, osu!, Google Sheets / Apps Script." },
-    { "id": "uiux", "label": "ui/ux", "desc": "Mockups, use cases and accessibility. I like this a lot." },
-    { "id": "cybersec", "label": "cybersec", "desc": "Security interest: auth, password hashing, sessions. Want to do more here." }
+    { "id": "uiux", "label": "ui/ux", "desc": "Mockups, use cases and accessibility. Six years of freelance UI/UX and branding work for clients. I like this a lot." },
+    { "id": "cybersec", "label": "cybersec", "desc": "Auth, password hashing, sessions. Three years on the ZeroDays CTF team. Want to do more here." }
   ],
   "projects": [
     {
       "id": "catan",
       "title": "ranking catan",
-      "desc": "Leaderboard for Catan game nights with friends, ranked with the Glicko-2 rating algorithm. Accounts, guest players, game logs with board photos, player profiles.",
-      "stack": ["Node.js", "Express", "sql.js (SQLite)", "HTML/CSS/JS", "Glicko-2"],
+      "desc": "Leaderboard for Catan game nights with friends. Tested a raw-points ELO model against real game results, found points-to-win outweighed skill, and replaced it with pairwise Glicko-2. Accounts, guest players, game logs with board photos, player profiles.",
+      "stack": ["Node.js", "Express", "sql.js (SQLite)", "HTML/CSS/JS", "Glicko-2", "Fly.io"],
       "skills": ["dsa", "js", "node", "sql", "web", "cybersec", "uiux"],
       "url": ""
     },
@@ -40,9 +41,9 @@
     {
       "id": "blogger",
       "title": "blogger manager",
-      "desc": "Connects newspaper agencies with bloggers. Database design and UI mockups done for college.",
-      "stack": ["Firebase", "JavaScript", "SQL schema"],
-      "skills": ["firebase", "js", "sql", "uiux"],
+      "desc": "Cross-platform app connecting newspaper agencies with bloggers. Owned it end to end: requirements, UI/UX design, Firebase backend and hosted deployment.",
+      "stack": ["Flutter", "Dart", "Firebase"],
+      "skills": ["flutter", "firebase", "sql", "uiux"],
       "url": "https://bloggermanager-f1e21.web.app/"
     },
     {

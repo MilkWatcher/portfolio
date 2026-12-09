@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>rean (sojumilk)</title>
     <meta property="og:title" content="rean's page">
-    <meta property="og:description" content="software dev student at SETU. projects, trips, and stuff i know">
+    <meta property="og:description" content="software dev grad from SETU. projects, experience, trips, and stuff i know">
     <meta property="og:url" content="https://sojumilk.ie/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://sojumilk.ie/og.png">
@@ -67,14 +67,15 @@
         #graph line.on { stroke: #1b5e8c; stroke-width: 1.5; }
         #skill-info { margin-top: 8px; min-height: 3em; }
         .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .contact a:first-child { grid-column: 1 / -1; }
+        /* odd count: first and last links take a full row */
+        .contact a:first-child, .contact a:last-child { grid-column: 1 / -1; }
         @media (max-width: 760px) {
             body { padding: 10px; }
             .cols { grid-template-columns: minmax(0, 1fr); }
             /* phones: flatten both columns so photos sit near the top */
             .col { display: contents; }
             #me { order: -3; } #contact { order: -2; } #trips { order: -1; }
-            #details, #skills { order: 1; }
+            #details, #skills, #vsrg { order: 1; }
             .grid { grid-template-columns: 1fr 1fr; }
         }
         #theme { font: 11px Verdana, Tahoma, sans-serif; margin-left: 8px; padding: 1px 6px; cursor: pointer; }
@@ -126,7 +127,7 @@
                         <div class="avatar"><img src="photos/IMG_2307.png" alt="rean"></div>
                         <div>
                             <p>"welcome to my page &lt;&gt;&lt;"</p>
-                            <p>20 years old<br>filipino-irish<br>software dev @ SETU</p>
+                            <p>20 years old<br>filipino-irish<br>master of none</p>
                         </div>
                     </div>
                 </div>
@@ -140,17 +141,18 @@
                     <a href="https://www.youtube.com/@milkwatcher" target="_blank" rel="noopener">youtube</a>
                     <a href="https://www.twitch.tv/s0jumilk" target="_blank" rel="noopener">twitch</a>
                     <a href="https://osu.ppy.sh/users/13794811" target="_blank" rel="noopener">osu!mania</a>
+                    <a href="https://www.linkedin.com/in/reanielle-patrick-broas-503b07312/" target="_blank" rel="noopener">linkedin</a>
                 </div>
             </div>
 
             <div class="box" id="details">
                 <h2>rean's details</h2>
                 <table class="details">
-                    <tr><td>status</td><td>yearning who ill never become</td></tr>
-                    <tr><td>school</td><td>SETU, software development</td></tr>
+                    <tr><td>status</td><td>yearning for a summer internship</td></tr>
+                    <tr><td>school</td><td>BSc Software Dev, SETU Carlow (2026)</td></tr>
                     <tr><td>into</td><td>cybersec, ui/ux, rhythm games (osu!mania, etterna, stepmaniax)</td></tr>
                     <tr><td>aka</td><td>sojumilk, milkwatcher</td></tr>
-                    <tr><td>birthday</td><td>23.08</td></tr>
+                    <tr><td>birthday</td><td>23.08.2006</td></tr>
                 </table>
             </div>
 
@@ -160,6 +162,21 @@
                     <svg id="graph" viewBox="-45 0 390 270" role="group" aria-label="skills graph. select a skill to see where i used it"></svg>
                     <div id="skill-info" aria-live="polite"><span class="muted">click a skill to see where i used it</span></div>
                 </div>
+            </div>
+
+            <div class="box" id="vsrg">
+                <h2>rean's vsrg skillsets</h2>
+                <table class="details">
+                    <tr><td>stream</td><td>31.41 MSD</td></tr>
+                    <tr><td>technical</td><td>30.67 MSD</td></tr>
+                    <tr><td>stamina</td><td>30.05 MSD</td></tr>
+                    <tr><td>jumpstream</td><td>29.60 MSD</td></tr>
+                    <tr><td>handstream</td><td>27.33 MSD</td></tr>
+                    <tr><td>chordjacks</td><td>24.91 MSD</td></tr>
+                    <tr><td>jacks</td><td>22.85 MSD</td></tr>
+                    <tr><td>dans</td><td>tachyon, 12th yuugure (LN)</td></tr>
+                </table>
+                <div class="in"><span class="muted">4k etterna ratings from before the wipe. live stats on my <a href="https://osu.ppy.sh/users/13794811" target="_blank" rel="noopener">osu! profile</a>.</span></div>
             </div>
         </div>
 
@@ -185,6 +202,26 @@
                 <table>
                     <thead><tr><th>project</th><th>stack</th></tr></thead>
                     <tbody id="project-rows"><tr><td colspan="2" class="muted">loading...</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="box" id="experience">
+                <h2>rean's experience</h2>
+                <table class="details">
+                    <tr><td>2019 - 26</td><td><b>freelance ui/ux &amp; graphics designer</b><br>interface and branding work for clients: working out what they need, iterating on feedback until sign-off, and keeping several projects on deadline.</td></tr>
+                    <tr><td>3 years</td><td><b>zerodays ctf team</b><br>capture-the-flag security competitions.</td></tr>
+                    <tr><td>2026</td><td><b>BSc software development (L7), SETU Carlow</b><br>data structures &amp; algorithms, OOP, advanced c++, operating systems, system architecture. applying for the L8 honours year at DCU / UCD.</td></tr>
+                    <tr><td>ongoing</td><td><b>google ux design certificate</b></td></tr>
+                </table>
+            </div>
+
+            <div class="box" id="hobbies">
+                <h2>rean off the clock</h2>
+                <table class="details">
+                    <tr><td>music</td><td>drums in <b>seamen</b> (metal, jazz, rap). used to play snare and timbales in a local marching band. also piano, ukulele, and singing (currently learning vocal fry).</td></tr>
+                    <tr><td>creative</td><td>video editing in filmora, see the <a href="https://www.youtube.com/@milkwatcher" target="_blank" rel="noopener">youtube</a>. photography on an iphone 13 (dazzcam) and a canon eos 750d, see the <a href="#trips">album dump</a>.</td></tr>
+                    <tr><td>sport</td><td>running, swimming, volleyball, badminton, football (peaked in dublin pre-2018), skateboarding (one kickflip, 2022).</td></tr>
+                    <tr><td>games</td><td>osu!mania, etterna, dance dance revolution, stepmaniax<br>valorant: bronze 3 peak (neon, fade, raze)<br>overwatch: gold support (zenyatta, kiriko, illari), silver dps (cassidy, hanzo, torbjörn), unranked tank (orisa)<br>deadlock: graves for now</td></tr>
                 </table>
             </div>
 
