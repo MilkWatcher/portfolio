@@ -8,7 +8,7 @@
     <meta property="og:description" content="software dev grad from SETU. projects, experience, trips, and stuff i know">
     <meta property="og:url" content="https://sojumilk.ie/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://sojumilk.ie/og.png?v=3">
+    <meta property="og:image" content="https://sojumilk.ie/og.png?v=5">
     <meta property="og:image:alt" content="rean's page: sojumilk.ie">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -69,7 +69,7 @@
         #skill-info { margin-top: 8px; min-height: 3em; }
         .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         /* odd count: first and last links take a full row */
-        .contact a:first-child, .contact a:last-child { grid-column: 1 / -1; }
+        .contact a:nth-child(-n+2), .contact a:last-child { grid-column: 1 / -1; }
         @media (max-width: 760px) {
             body { padding: 10px; }
             .cols { grid-template-columns: minmax(0, 1fr); }
@@ -79,7 +79,9 @@
             #details, #skills, #vsrg { order: 1; }
             .grid { grid-template-columns: 1fr 1fr; }
         }
-        #theme { font: 11px Verdana, Tahoma, sans-serif; margin-left: 8px; padding: 1px 6px; cursor: pointer; }
+        #theme, #say { font: 11px Verdana, Tahoma, sans-serif; margin-left: 8px; padding: 1px 6px; cursor: pointer; }
+        #say { margin-left: 4px; vertical-align: super; }
+        .ipa { font-weight: normal; }
         /* dark mode: class on <html>, set before paint by the script below */
         .dark { color-scheme: dark; }
         .dark { --line: #444; }
@@ -123,7 +125,7 @@
         <div class="col">
             <div class="box" id="me">
                 <div class="in">
-                    <h1 style="text-align:left;margin:0 0 10px">rean</h1>
+                    <h1 style="text-align:left;margin:0 0 10px">reanielle<button id="say" aria-label="play how reanielle is pronounced">▶</button> <span class="muted ipa">riː ən iː yel</span></h1>
                     <div class="profile">
                         <div class="avatar"><img src="photos/IMG_2307.png" alt="rean"></div>
                         <div>
@@ -137,6 +139,7 @@
             <div class="box" id="contact">
                 <h2>wut is a linktree?</h2>
                 <div class="contact">
+                    <a href="mailto:reanielle@sojumilk.ie">reanielle@sojumilk.ie</a>
                     <a href="https://www.instagram.com/rean.mov/" target="_blank" rel="noopener">instagram @rean.mov</a>
                     <a href="https://github.com/MilkWatcher" target="_blank" rel="noopener">github</a>
                     <a href="https://www.youtube.com/@milkwatcher" target="_blank" rel="noopener">youtube</a>
@@ -359,6 +362,17 @@ themeBtn.addEventListener('click', () => {
     showTheme();
 });
 showTheme();
+
+const sayBtn = document.getElementById('say');
+if ('speechSynthesis' in window) sayBtn.addEventListener('click', () => {
+    speechSynthesis.cancel();
+    // respelled for the browser voice: it can't read IPA
+    const u = new SpeechSynthesisUtterance('ree-uh-nee-yell');
+    u.lang = 'en-GB';
+    u.rate = 0.8;
+    speechSynthesis.speak(u);
+});
+else sayBtn.hidden = true;
 
 loadJson('data/portfolio.json')
     .then(data => { renderProjects(data.projects); renderGraph(data); })
