@@ -1,0 +1,89 @@
+{
+  "skills": [
+    { "id": "java", "label": "java", "desc": "OOP coursework at SETU: classes, collections, labs and exercises." },
+    { "id": "cpp", "label": "c++", "desc": "Advanced programming modules: pointers, linked lists, BSTs, and small raylib games." },
+    { "id": "dsa", "label": "data algorithms", "desc": "Data structures and algorithms: trees, lists, sorting, and rating systems like Glicko-2." },
+    { "id": "js", "label": "javascript", "desc": "Vanilla JS frontends without a build step: dashboards, generators and leaderboards." },
+    { "id": "web", "label": "html/css", "desc": "Hand-written static pages hosted on GitHub Pages." },
+    { "id": "node", "label": "node.js", "desc": "Express backends with REST APIs, cookie sessions and file uploads." },
+    { "id": "sql", "label": "sql", "desc": "Relational schemas and queries, SQLite through sql.js." },
+    { "id": "firebase", "label": "firebase", "desc": "Hosting and backend services for web apps." },
+    { "id": "apis", "label": "apis", "desc": "Using third-party APIs: Spotify, osu!, Google Sheets / Apps Script." },
+    { "id": "uiux", "label": "ui/ux", "desc": "Mockups, use cases and accessibility. I like this a lot." },
+    { "id": "cybersec", "label": "cybersec", "desc": "Security interest: auth, password hashing, sessions. Want to do more here." }
+  ],
+  "projects": [
+    {
+      "id": "catan",
+      "title": "ranking catan",
+      "desc": "Leaderboard for Catan game nights with friends, ranked with the Glicko-2 rating algorithm. Accounts, guest players, game logs with board photos, player profiles.",
+      "stack": ["Node.js", "Express", "sql.js (SQLite)", "HTML/CSS/JS", "Glicko-2"],
+      "skills": ["dsa", "js", "node", "sql", "web", "cybersec", "uiux"],
+      "url": ""
+    },
+    {
+      "id": "vsrg",
+      "title": "vsrg ireland",
+      "desc": "Official ranking site for the Irish vertical scrolling rhythm game community.",
+      "stack": ["HTML/CSS", "JavaScript", "GitHub Pages"],
+      "skills": ["web", "js", "dsa"],
+      "url": "https://milkwatcher.github.io/ie_vsrg/"
+    },
+    {
+      "id": "studyhub",
+      "title": "study hub",
+      "desc": "Interview prep: a Python/Java/C++ study plan with a calendar and checklists.",
+      "stack": ["HTML/CSS", "JavaScript"],
+      "skills": ["web", "js", "uiux"],
+      "url": "https://milkwatcher.github.io/rean/study-hub/"
+    },
+    {
+      "id": "blogger",
+      "title": "blogger manager",
+      "desc": "Connects newspaper agencies with bloggers. Database design and UI mockups done for college.",
+      "stack": ["Firebase", "JavaScript", "SQL schema"],
+      "skills": ["firebase", "js", "sql", "uiux"],
+      "url": "https://bloggermanager-f1e21.web.app/"
+    },
+    {
+      "id": "smx",
+      "title": "stepmaniax tourney cards",
+      "desc": "Card generator for the Emerald Steps StepManiaX tournament.",
+      "stack": ["Firebase", "JavaScript"],
+      "skills": ["firebase", "js", "web"],
+      "url": "https://smx-ie.web.app/"
+    },
+    {
+      "id": "dashboard",
+      "title": "rean's dashboard",
+      "desc": "Personal dashboard showing osu!mania and etterna stats and what I'm listening to on Spotify.",
+      "stack": ["JavaScript", "Spotify API", "osu! API"],
+      "skills": ["js", "web", "apis"],
+      "url": "https://milkwatcher.github.io/rean/"
+    },
+    {
+      "id": "javalabs",
+      "title": "java labs",
+      "desc": "College Java lab work.",
+      "stack": ["Java"],
+      "skills": ["java", "dsa"],
+      "url": ""
+    },
+    {
+      "id": "cpplabs",
+      "title": "advanced programming labs",
+      "desc": "C++ labs: linked lists, binary search trees, and raylib graphics.",
+      "stack": ["C++", "raylib"],
+      "skills": ["cpp", "dsa"],
+      "url": ""
+    },
+    {
+      "id": "bday",
+      "title": "rean's 20th invite",
+      "desc": "Birthday invite with RSVPs, emoticon avatars and a shared photo wall for my 20th.",
+      "stack": ["HTML/JS", "Google Apps Script", "Google Sheets"],
+      "skills": ["web", "js", "apis"],
+      "url": "https://milkwatcher.github.io/iimbdrb2308/"
+    }
+  ]
+}
