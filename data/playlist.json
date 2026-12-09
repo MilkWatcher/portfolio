@@ -1,10 +1,5 @@
 [
   {
-    "file": "Adele - Chasing Pavements.mp3",
-    "artist": "Adele",
-    "title": "Chasing Pavements"
-  },
-  {
     "file": "Poison the Well - Nerdy.mp3",
     "artist": "Poison the Well",
     "title": "Nerdy"
@@ -13,5 +8,10 @@
     "file": "requiem for you - cannot get over you.mp3",
     "artist": "requiem for you",
     "title": "cannot get over you"
+  },
+    {
+    "file": "Adele - Chasing Pavements.mp3",
+    "artist": "Adele",
+    "title": "Chasing Pavements"
   }
 ]
