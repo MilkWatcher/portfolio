@@ -1,5 +1,5 @@
 // Turns every folder in photos/ into an album in data/albums.json.
-// Run: node build-albums.js   (or set it as the host's build command)
+// Run: node build-albums.js before you push (GitHub Pages has no build step)
 // Captions, place, date and cover you type into albums.json are kept on re-run.
 const fs = require('fs');
 const path = require('path');
