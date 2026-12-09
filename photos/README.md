@@ -1,22 +1,17 @@
 # trip photos
 
-One folder per album: `photos/<album-id>/<file>`. The site reads `data/albums.json`, so an upload tool only has to do two things: put the file here and add a line to that JSON.
+Each folder in here is one album: `photos/uk 26/IMG_1566.jpg`. The folder name is the album title.
+
+Add a folder, then run `node build-albums.js` (or let the host run it on deploy). It rewrites `data/albums.json`, which is what the site reads.
+
+- Photos, gifs and videos: jpg, png, gif, webp, mp4, webm, mov. Other files are ignored.
+- The date comes from the first `YYYY-MM` found in the file names, or set it yourself.
+- To add captions, a place, a date or a cover, edit `data/albums.json`. Re-running the script keeps those edits.
 
 ```json
-[
-  {
-    "id": "dublin-2026",
-    "title": "dublin",
-    "date": "2026-07",
-    "place": "dublin, ireland",
-    "cover": "img001.jpg",
-    "photos": [
-      { "file": "img001.jpg", "caption": "first night" }
-    ]
-  }
-]
+{ "id": "uk 26", "title": "uk 26", "date": "2026-11", "place": "london", "cover": "IMG_1566.jpg",
+  "photos": [{ "file": "IMG_1566.jpg", "caption": "first night" }] }
 ```
 
-- `id` is the folder name: lowercase, no spaces.
-- `cover` is optional. Without it the album uses its first photo.
 - Albums are listed newest `date` first.
+- `.mov` from an iPhone plays in Safari but often not in Chrome. Convert to mp4 if you want everyone to see it.

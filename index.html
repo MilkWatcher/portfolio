@@ -44,7 +44,7 @@
         .goals li { margin: 4px 0; font-family: monospace; font-size: 0.95rem; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
         .cell { border: 1px solid #000; padding: 6px; background: #fafafa; font-size: 0.85rem; }
-        .cell img { width: 100%; height: 130px; object-fit: cover; border: 1px solid #000; display: block; margin-bottom: 6px; }
+        .cell img, .cell video { width: 100%; height: 130px; object-fit: cover; border: 1px solid #000; display: block; margin-bottom: 6px; }
         .cell .folder { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 1px solid #000; background: #fff; margin-bottom: 6px; }
         button.cell { font: inherit; text-align: left; cursor: pointer; width: 100%; }
         button.cell:hover, a.cell:hover { background: #ddd; }
@@ -273,19 +273,24 @@ function renderGraph({ skills, projects }) {
 function renderAlbums(albums) {
     const box = document.getElementById('albums');
     const src = (album, file) => `photos/${encodeURIComponent(album.id)}/${encodeURIComponent(file)}`;
+    const media = (url, alt, controls) => /\.(mp4|webm|mov)$/i.test(url)
+        ? `<video src="${esc(url)}#t=0.1" muted playsinline preload="metadata"${controls ? ' controls' : ''} aria-label="${esc(alt)}"></video>`
+        : `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy">`;
     function list() {
         if (!albums.length) { box.innerHTML = '<span class="muted">no trips uploaded yet</span>'; return; }
         box.innerHTML = '<div class="grid">' + albums.map((al, i) => {
             const cover = al.cover || al.photos[0]?.file;
-            const thumb = cover ? `<img src="${esc(src(al, cover))}" alt="" loading="lazy">` : '<div class="folder" aria-hidden="true">&#128193;</div>';
-            return `<button class="cell" data-i="${i}">${thumb}<b>${esc(al.title)}</b><br>${esc(al.place)}<br><span class="muted">${esc(al.date)} &middot; ${al.photos.length} photos</span></button>`;
+            const thumb = cover ? media(src(al, cover), '') : '<div class="folder" aria-hidden="true">&#128193;</div>';
+            return `<button class="cell" data-i="${i}">${thumb}<b>${esc(al.title)}</b><br>${al.place ? esc(al.place) + '<br>' : ''}<span class="muted">${esc(al.date)} &middot; ${al.photos.length} files</span></button>`;
         }).join('') + '</div>';
         box.querySelectorAll('button.cell').forEach(b => b.addEventListener('click', () => open(albums[b.dataset.i])));
     }
     function open(al) {
-        box.innerHTML = `<p><button id="back">&lt; back to all trips</button> <b>${esc(al.title)}</b> <span class="muted">${esc(al.place)} &middot; ${esc(al.date)}</span></p>` +
-            '<div class="grid">' + al.photos.map(ph =>
-                `<a class="cell" href="${esc(src(al, ph.file))}" target="_blank" rel="noopener"><img src="${esc(src(al, ph.file))}" alt="${esc(ph.caption)}" loading="lazy">${esc(ph.caption)}</a>`
+        box.innerHTML = `<p><button id="back">&lt; back to all trips</button> <b>${esc(al.title)}</b> <span class="muted">${[al.place, al.date].filter(Boolean).map(esc).join(' &middot; ')}</span></p>` +
+            '<div class="grid">' + al.photos.map(ph => /\.(mp4|webm|mov)$/i.test(ph.file)
+                // videos play in place: a link wrapped around controls would steal the taps
+                ? `<div class="cell">${media(src(al, ph.file), ph.caption, true)}${esc(ph.caption)}</div>`
+                : `<a class="cell" href="${esc(src(al, ph.file))}" target="_blank" rel="noopener">${media(src(al, ph.file), ph.caption)}${esc(ph.caption)}</a>`
             ).join('') + '</div>';
         box.querySelector('#back').addEventListener('click', list);
         box.querySelector('#back').focus();
