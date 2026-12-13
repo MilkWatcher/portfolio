@@ -1,0 +1,242 @@
+{
+ "generated": "2026-12-13",
+ "summary": [
+  "rice is the engine: best-4 average 99.21% (SkinnyAlexandre, MilkWatcher, iParacosm, Spocs). RC is 5 of 15 RO32 slots, so pick it and win it.",
+  "hybrid is our quiet strength: 4DM24 went 2-1 there and five players average 98.6%+ on the HB maps (best 4: MilkWatcher, SkinnyAlexandre, Kubanana, iParacosm).",
+  "LN is one player deep: iParacosm 99.14%, next best MilkWatcher 98.47%. 4DM24 went 2-8 on LN, so ban it until a second LN player shows up.",
+  "SV is a blind spot: zero pool SV data and 2 SV slots every round. ban it, and trial SV now.",
+  "register SureFir3 before 19 Dec if we want him: he played the 7 Dec multi but is not on the registration list."
+ ],
+ "category_outlook": [
+  {
+   "cat": "RC",
+   "slots_ro32": 5,
+   "our_best": [
+    "SkinnyAlexandre",
+    "MilkWatcher",
+    "iParacosm",
+    "Spocs"
+   ],
+   "best4_acc": 99.21,
+   "est_map_win": 66,
+   "verdict": "strength"
+  },
+  {
+   "cat": "HB",
+   "slots_ro32": 3,
+   "our_best": [
+    "MilkWatcher",
+    "SkinnyAlexandre",
+    "Kubanana",
+    "iParacosm"
+   ],
+   "best4_acc": 98.73,
+   "est_map_win": 64,
+   "verdict": "strength"
+  },
+  {
+   "cat": "LN",
+   "slots_ro32": 2,
+   "our_best": [
+    "iParacosm",
+    "MilkWatcher",
+    "Xboxplayer69",
+    "SkinnyAlexandre"
+   ],
+   "best4_acc": 98.18,
+   "est_map_win": 20,
+   "verdict": "weakness"
+  },
+  {
+   "cat": "HR",
+   "slots_ro32": 2,
+   "our_best": [
+    "SkinnyAlexandre",
+    "MilkWatcher",
+    "iParacosm",
+    "Xboxplayer69"
+   ],
+   "best4_acc": 98.25,
+   "est_map_win": 34,
+   "verdict": "weakness"
+  },
+  {
+   "cat": "SV",
+   "slots_ro32": 2,
+   "our_best": [
+    "-Nightkore",
+    "MilkWatcher"
+   ],
+   "best4_acc": null,
+   "est_map_win": 40,
+   "verdict": "unknown (no pool data)"
+  },
+  {
+   "cat": "TB",
+   "slots_ro32": 1,
+   "our_best": [
+    "SkinnyAlexandre",
+    "MilkWatcher",
+    "iParacosm",
+    "Spocs"
+   ],
+   "best4_acc": null,
+   "est_map_win": 47,
+   "verdict": "coin flip"
+  }
+ ],
+ "pick_ban": {
+  "picks": [
+   "RC",
+   "HB"
+  ],
+  "bans": [
+   "SV",
+   "LN"
+  ],
+  "notes": "pick RC first (66% and 64% est. map wins). ban SV (no data) and LN (one-deep, 2-8 at 4DM24). if the other team bans RC, fall back to HB. on HR picks, play SkinnyAlexandre + MilkWatcher, not Kubanana/Xboxplayer69 (97% on HR)."
+ },
+ "lineups": [
+  {
+   "cat": "RC",
+   "players": [
+    "SkinnyAlexandre",
+    "MilkWatcher",
+    "iParacosm",
+    "Spocs"
+   ],
+   "avg_acc": [
+    99.58,
+    99.33,
+    99.03,
+    98.91
+   ],
+   "why": "top 4 by rice average (SkinnyAlexandre 99.58%, MilkWatcher 99.33%). Spocs edges Xboxplayer69 (98.91% vs 98.66%) but one of his four is an estimate; Kubanana 98.81% is next."
+  },
+  {
+   "cat": "HB",
+   "players": [
+    "MilkWatcher",
+    "SkinnyAlexandre",
+    "Kubanana",
+    "iParacosm"
+   ],
+   "avg_acc": [
+    99.0,
+    98.68,
+    98.65,
+    98.61
+   ],
+   "why": "MilkWatcher 99.00% leads; SkinnyAlexandre, Kubanana, iParacosm and Xboxplayer69 are packed at 98.60-98.68%. SkinnyAlexandre took HB3 (the evil one)."
+  },
+  {
+   "cat": "LN",
+   "players": [
+    "iParacosm",
+    "MilkWatcher",
+    "Xboxplayer69",
+    "SkinnyAlexandre"
+   ],
+   "avg_acc": [
+    99.14,
+    98.47,
+    97.7,
+    97.41
+   ],
+   "why": "iParacosm is the only 99%+ LN player (99.14%); everyone else is 97-98.5%."
+  },
+  {
+   "cat": "HR",
+   "players": [
+    "SkinnyAlexandre",
+    "MilkWatcher",
+    "iParacosm",
+    "Xboxplayer69"
+   ],
+   "avg_acc": [
+    98.8,
+    98.65,
+    98.51,
+    97.05
+   ],
+   "why": "SkinnyAlexandre 98.80% and MilkWatcher 98.65% carry HR, iParacosm 98.51%; Xboxplayer69 (97.05%) and Kubanana (97.02%) drop off."
+  },
+  {
+   "cat": "SV",
+   "players": [
+    "-Nightkore",
+    "MilkWatcher",
+    "iParacosm",
+    "SkinnyAlexandre"
+   ],
+   "why": "no pool SV data. -Nightkore was trialled for SV (96.29% on Ievan Polkka, 7 Dec); MilkWatcher hit 98.00% there with FL. needs real SV trials."
+  }
+ ],
+ "pie_map_wins": [
+  {
+   "label": "RC",
+   "v": 3.3
+  },
+  {
+   "label": "HB",
+   "v": 1.92
+  },
+  {
+   "label": "LN",
+   "v": 0.4
+  },
+  {
+   "label": "HR",
+   "v": 0.68
+  },
+  {
+   "label": "SV",
+   "v": 0.8
+  },
+  {
+   "label": "TB",
+   "v": 0.47
+  }
+ ],
+ "expected_map_wins_ro32_pool": 7.6,
+ "est_map_win_formula": "smoothed 4DM24 category win rate + 25 x (category best-4 accuracy - roster average) + 3 per new player placing 60+ in that category; clamped 20-70. HR uses the 42% overall rate as its base; SV takes -10 for having no data; TB uses the 47% projection.",
+ "priorities": [
+  {
+   "rank": 1,
+   "what": "register SureFir3 (or confirm he is out) before registrations close 19 Dec",
+   "who": "SureFir3 / captain",
+   "why": "he is the only extra RC body (99.37% on RC3/RC4) and is missing from the 7 Irish registrations."
+  },
+  {
+   "rank": 2,
+   "what": "run an SV trial: 2-3 SV maps at the RO32 level",
+   "who": "-Nightkore, MilkWatcher, iParacosm",
+   "why": "SV is 2 slots every round and we have one non-pool SV score; iParacosm's past SV percentile is 16, -Nightkore's 33."
+  },
+  {
+   "rank": 3,
+   "what": "find a second LN player",
+   "who": "MilkWatcher (98.47% LN), Kubanana (LN2 98.71%), Xboxplayer69",
+   "why": "only iParacosm is 99%+ on LN; LN went 2-8 at 4DM24 and grows to 3 slots from QF."
+  },
+  {
+   "rank": 4,
+   "what": "HR LN practice on Hachigatsu (LN3)",
+   "who": "whole LN lineup",
+   "why": "best real HR LN3 is 98.09% (iParacosm, 13 Dec); every 98%+ entry above that is an estimate from a no-HR run."
+  },
+  {
+   "rank": 5,
+   "what": "cut misses on long maps",
+   "who": "MilkWatcher, Xboxplayer69, Kubanana",
+   "why": "in the 13 Dec trials median accuracy (98.6-99.0%) sits well above the average (96.5-98.1%): a few blown maps (Gigantic 92.38%, Ekoro HR 90.98%, Pinkshift HR 76.56%) are costing the most."
+  },
+  {
+   "rank": 6,
+   "what": "get Spocs and -Nightkore through the full pool",
+   "who": "Spocs, -Nightkore",
+   "why": "Spocs played 4 maps in the trials; -Nightkore has 0 pool maps. we cannot pick a 4v4 lineup around players we have not seen."
+  }
+ ],
+ "history_lesson": "4DM23: seed 31, lost every map (0-10). 4DM24: RC 5-5, HB 2-1, LN 2-8, SV 1-1, so rice and hybrid held up and LN sank us. this roster is deeper on rice and hybrid than 2024, but LN depth and SV are the same holes. projected map win rate moves from 42% to 47% with the current core."
+}

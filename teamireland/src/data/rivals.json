@@ -1,0 +1,1321 @@
+{
+ "generated": "2026-12-13",
+ "method": "each player's 4K rank becomes a score (rank #1,000 = 100, #10,000 = 0, on a log scale). a team's strength is the average of its best 4 scores, plus a small bonus (10%) for players 5-8 as depth. teams are ranked by strength to estimate seeds; the seed range comes from 400 reruns with random form noise added to every player. win chances use a simple logistic curve on the strength gap. ranks only, no o!TR, no tournament history.",
+ "field": {
+  "countries": 71,
+  "players": 802,
+  "teams_eligible": 50,
+  "bracket_size": 32
+ },
+ "ireland": {
+  "registered": 7,
+  "seed_est": 30,
+  "seed_range": [
+   28,
+   31
+  ],
+  "strength": 74.8,
+  "top4_avg_rank": 1928,
+  "players": [
+   {
+    "name": "Kubanana",
+    "rank": 1631
+   },
+   {
+    "name": "mi1k",
+    "rank": 1766
+   },
+   {
+    "name": "SkinnyAlexandre",
+    "rank": 2011
+   },
+   {
+    "name": "iParacosm",
+    "rank": 2305
+   },
+   {
+    "name": "Xboxplayer69",
+    "rank": 2508
+   },
+   {
+    "name": "-Nightkore",
+    "rank": 4953
+   },
+   {
+    "name": "spocs",
+    "rank": 5578
+   }
+  ]
+ },
+ "teams": [
+  {
+   "country": "United States",
+   "n": 73,
+   "top_ranks": [
+    1004,
+    1017,
+    1036,
+    1043,
+    1094,
+    1130,
+    1137,
+    1173
+   ],
+   "top4_avg_rank": 1025,
+   "strength": 108.4,
+   "seed_est": 1,
+   "tier": "A",
+   "seed_range": [
+    1,
+    3
+   ]
+  },
+  {
+   "country": "United Kingdom",
+   "n": 29,
+   "top_ranks": [
+    1001,
+    1007,
+    1021,
+    1118,
+    1201,
+    1622,
+    1690,
+    1919
+   ],
+   "top4_avg_rank": 1037,
+   "strength": 106.5,
+   "seed_est": 2,
+   "tier": "A",
+   "seed_range": [
+    2,
+    9
+   ]
+  },
+  {
+   "country": "China",
+   "n": 39,
+   "top_ranks": [
+    1000,
+    1044,
+    1098,
+    1155,
+    1187,
+    1438,
+    1466,
+    1471
+   ],
+   "top4_avg_rank": 1074,
+   "strength": 105.5,
+   "seed_est": 3,
+   "tier": "A",
+   "seed_range": [
+    2,
+    9
+   ]
+  },
+  {
+   "country": "Brazil",
+   "n": 34,
+   "top_ranks": [
+    1001,
+    1019,
+    1053,
+    1244,
+    1313,
+    1408,
+    1408,
+    1417
+   ],
+   "top4_avg_rank": 1079,
+   "strength": 105.4,
+   "seed_est": 4,
+   "tier": "A",
+   "seed_range": [
+    2,
+    8
+   ]
+  },
+  {
+   "country": "Argentina",
+   "n": 36,
+   "top_ranks": [
+    1059,
+    1084,
+    1097,
+    1116,
+    1214,
+    1215,
+    1474,
+    1726
+   ],
+   "top4_avg_rank": 1089,
+   "strength": 104.9,
+   "seed_est": 5,
+   "tier": "A",
+   "seed_range": [
+    2,
+    9
+   ]
+  },
+  {
+   "country": "South Korea",
+   "n": 19,
+   "top_ranks": [
+    1000,
+    1032,
+    1071,
+    1200,
+    1362,
+    1579,
+    1852,
+    1868
+   ],
+   "top4_avg_rank": 1076,
+   "strength": 104.8,
+   "seed_est": 6,
+   "tier": "A",
+   "seed_range": [
+    3,
+    10
+   ]
+  },
+  {
+   "country": "Vietnam",
+   "n": 37,
+   "top_ranks": [
+    1040,
+    1055,
+    1098,
+    1202,
+    1329,
+    1400,
+    1436,
+    1465
+   ],
+   "top4_avg_rank": 1099,
+   "strength": 104.5,
+   "seed_est": 7,
+   "tier": "A",
+   "seed_range": [
+    3,
+    10
+   ]
+  },
+  {
+   "country": "Singapore",
+   "n": 25,
+   "top_ranks": [
+    1023,
+    1068,
+    1105,
+    1154,
+    1204,
+    1635,
+    1662,
+    1874
+   ],
+   "top4_avg_rank": 1088,
+   "strength": 104.4,
+   "seed_est": 8,
+   "tier": "A",
+   "seed_range": [
+    3,
+    10
+   ]
+  },
+  {
+   "country": "Australia",
+   "n": 21,
+   "top_ranks": [
+    1053,
+    1138,
+    1209,
+    1238,
+    1246,
+    1306,
+    1642,
+    1704
+   ],
+   "top4_avg_rank": 1160,
+   "strength": 102.0,
+   "seed_est": 9,
+   "tier": "B",
+   "seed_range": [
+    4,
+    11
+   ]
+  },
+  {
+   "country": "Taiwan",
+   "n": 20,
+   "top_ranks": [
+    1079,
+    1099,
+    1127,
+    1265,
+    1328,
+    1473,
+    2145,
+    2239
+   ],
+   "top4_avg_rank": 1142,
+   "strength": 101.9,
+   "seed_est": 10,
+   "tier": "B",
+   "seed_range": [
+    5,
+    12
+   ]
+  },
+  {
+   "country": "Philippines",
+   "n": 36,
+   "top_ranks": [
+    1001,
+    1142,
+    1181,
+    1413,
+    1714,
+    1768,
+    1968,
+    2202
+   ],
+   "top4_avg_rank": 1184,
+   "strength": 100.2,
+   "seed_est": 11,
+   "tier": "B",
+   "seed_range": [
+    8,
+    14
+   ]
+  },
+  {
+   "country": "Thailand",
+   "n": 16,
+   "top_ranks": [
+    1075,
+    1288,
+    1323,
+    1337,
+    1599,
+    1733,
+    1791,
+    2325
+   ],
+   "top4_avg_rank": 1256,
+   "strength": 97.6,
+   "seed_est": 12,
+   "tier": "B",
+   "seed_range": [
+    10,
+    15
+   ]
+  },
+  {
+   "country": "Russia",
+   "n": 30,
+   "top_ranks": [
+    1114,
+    1212,
+    1343,
+    1458,
+    1537,
+    1563,
+    1745,
+    1847
+   ],
+   "top4_avg_rank": 1282,
+   "strength": 97.2,
+   "seed_est": 13,
+   "tier": "B",
+   "seed_range": [
+    10,
+    14
+   ]
+  },
+  {
+   "country": "Ecuador",
+   "n": 9,
+   "top_ranks": [
+    1009,
+    1160,
+    1263,
+    1500,
+    2117,
+    2161,
+    2387,
+    4537
+   ],
+   "top4_avg_rank": 1233,
+   "strength": 97.1,
+   "seed_est": 14,
+   "tier": "B",
+   "seed_range": [
+    11,
+    16
+   ]
+  },
+  {
+   "country": "Germany",
+   "n": 18,
+   "top_ranks": [
+    1103,
+    1197,
+    1296,
+    1866,
+    2448,
+    2529,
+    2546,
+    2648
+   ],
+   "top4_avg_rank": 1366,
+   "strength": 93.3,
+   "seed_est": 15,
+   "tier": "B",
+   "seed_range": [
+    13,
+    19
+   ]
+  },
+  {
+   "country": "Peru",
+   "n": 9,
+   "top_ranks": [
+    1271,
+    1293,
+    1438,
+    1449,
+    1567,
+    1986,
+    4143,
+    4569
+   ],
+   "top4_avg_rank": 1363,
+   "strength": 92.2,
+   "seed_est": 16,
+   "tier": "B",
+   "seed_range": [
+    14,
+    19
+   ]
+  },
+  {
+   "country": "Poland",
+   "n": 14,
+   "top_ranks": [
+    1051,
+    1253,
+    1689,
+    1837,
+    1951,
+    2028,
+    2635,
+    3967
+   ],
+   "top4_avg_rank": 1458,
+   "strength": 90.7,
+   "seed_est": 17,
+   "tier": "C",
+   "seed_range": [
+    15,
+    20
+   ]
+  },
+  {
+   "country": "Indonesia",
+   "n": 21,
+   "top_ranks": [
+    1101,
+    1260,
+    1691,
+    1867,
+    1954,
+    2088,
+    2592,
+    2593
+   ],
+   "top4_avg_rank": 1480,
+   "strength": 90.4,
+   "seed_est": 18,
+   "tier": "C",
+   "seed_range": [
+    15,
+    21
+   ]
+  },
+  {
+   "country": "Malaysia",
+   "n": 27,
+   "top_ranks": [
+    1327,
+    1369,
+    1623,
+    1712,
+    1897,
+    2039,
+    2174,
+    2325
+   ],
+   "top4_avg_rank": 1508,
+   "strength": 89.2,
+   "seed_est": 19,
+   "tier": "C",
+   "seed_range": [
+    16,
+    22
+   ]
+  },
+  {
+   "country": "New Zealand",
+   "n": 10,
+   "top_ranks": [
+    1392,
+    1459,
+    1680,
+    1708,
+    1975,
+    2105,
+    2184,
+    2227
+   ],
+   "top4_avg_rank": 1560,
+   "strength": 87.6,
+   "seed_est": 20,
+   "tier": "C",
+   "seed_range": [
+    18,
+    23
+   ]
+  },
+  {
+   "country": "Canada",
+   "n": 22,
+   "top_ranks": [
+    1191,
+    1337,
+    1810,
+    1986,
+    2051,
+    2327,
+    4273,
+    4418
+   ],
+   "top4_avg_rank": 1581,
+   "strength": 86.2,
+   "seed_est": 21,
+   "tier": "C",
+   "seed_range": [
+    18,
+    24
+   ]
+  },
+  {
+   "country": "Japan",
+   "n": 12,
+   "top_ranks": [
+    1129,
+    1424,
+    1937,
+    1998,
+    2669,
+    2721,
+    2888,
+    2992
+   ],
+   "top4_avg_rank": 1622,
+   "strength": 85.7,
+   "seed_est": 22,
+   "tier": "C",
+   "seed_range": [
+    19,
+    25
+   ]
+  },
+  {
+   "country": "Hong Kong",
+   "n": 16,
+   "top_ranks": [
+    1170,
+    1673,
+    1783,
+    2220,
+    2313,
+    2550,
+    2897,
+    3098
+   ],
+   "top4_avg_rank": 1712,
+   "strength": 83.5,
+   "seed_est": 23,
+   "tier": "C",
+   "seed_range": [
+    20,
+    26
+   ]
+  },
+  {
+   "country": "Mexico",
+   "n": 16,
+   "top_ranks": [
+    1334,
+    1338,
+    1738,
+    2480,
+    3029,
+    3084,
+    3297,
+    3606
+   ],
+   "top4_avg_rank": 1722,
+   "strength": 82.7,
+   "seed_est": 24,
+   "tier": "C",
+   "seed_range": [
+    21,
+    27
+   ]
+  },
+  {
+   "country": "Chile",
+   "n": 11,
+   "top_ranks": [
+    1161,
+    1430,
+    1831,
+    2691,
+    2699,
+    3149,
+    4470,
+    4528
+   ],
+   "top4_avg_rank": 1778,
+   "strength": 81.6,
+   "seed_est": 25,
+   "tier": "C",
+   "seed_range": [
+    22,
+    28
+   ]
+  },
+  {
+   "country": "France",
+   "n": 14,
+   "top_ranks": [
+    1228,
+    1927,
+    2084,
+    2198,
+    2409,
+    2516,
+    2609,
+    2927
+   ],
+   "top4_avg_rank": 1859,
+   "strength": 80.0,
+   "seed_est": 26,
+   "tier": "C",
+   "seed_range": [
+    23,
+    29
+   ]
+  },
+  {
+   "country": "Colombia",
+   "n": 17,
+   "top_ranks": [
+    1367,
+    1375,
+    1641,
+    3480,
+    3526,
+    3632,
+    3707,
+    3841
+   ],
+   "top4_avg_rank": 1966,
+   "strength": 78.6,
+   "seed_est": 27,
+   "tier": "C",
+   "seed_range": [
+    25,
+    29
+   ]
+  },
+  {
+   "country": "Finland",
+   "n": 9,
+   "top_ranks": [
+    1634,
+    1803,
+    1928,
+    1968,
+    1988,
+    2533,
+    3476,
+    7312
+   ],
+   "top4_avg_rank": 1833,
+   "strength": 78.5,
+   "seed_est": 28,
+   "tier": "C",
+   "seed_range": [
+    24,
+    29
+   ]
+  },
+  {
+   "country": "Belgium",
+   "n": 6,
+   "top_ranks": [
+    1534,
+    1566,
+    1743,
+    2087,
+    4196,
+    8647
+   ],
+   "top4_avg_rank": 1732,
+   "strength": 77.6,
+   "seed_est": 29,
+   "tier": "C",
+   "seed_range": [
+    26,
+    30
+   ]
+  },
+  {
+   "country": "Ireland",
+   "n": 7,
+   "top_ranks": [
+    1631,
+    1766,
+    2011,
+    2305,
+    2508,
+    4953,
+    5578
+   ],
+   "top4_avg_rank": 1928,
+   "strength": 74.8,
+   "seed_est": 30,
+   "tier": "C",
+   "seed_range": [
+    28,
+    31
+   ]
+  },
+  {
+   "country": "United Arab Emirates",
+   "n": 5,
+   "top_ranks": [
+    1143,
+    1719,
+    2322,
+    3112,
+    4422
+   ],
+   "top4_avg_rank": 2074,
+   "strength": 72.1,
+   "seed_est": 31,
+   "tier": "C",
+   "seed_range": [
+    30,
+    32
+   ]
+  },
+  {
+   "country": "Türkiye",
+   "n": 5,
+   "top_ranks": [
+    1409,
+    1797,
+    2669,
+    3575,
+    5971
+   ],
+   "top4_avg_rank": 2362,
+   "strength": 66.0,
+   "seed_est": 32,
+   "tier": "C",
+   "seed_range": [
+    32,
+    33
+   ]
+  },
+  {
+   "country": "Romania",
+   "n": 11,
+   "top_ranks": [
+    1111,
+    1494,
+    3068,
+    5463,
+    7396,
+    7545,
+    8323,
+    8557
+   ],
+   "top4_avg_rank": 2784,
+   "strength": 64.9,
+   "seed_est": 33,
+   "tier": "D",
+   "seed_range": [
+    32,
+    34
+   ]
+  },
+  {
+   "country": "Venezuela",
+   "n": 4,
+   "top_ranks": [
+    1521,
+    1649,
+    3720,
+    4685
+   ],
+   "top4_avg_rank": 2894,
+   "strength": 59.0,
+   "seed_est": 34,
+   "tier": "D",
+   "seed_range": [
+    34,
+    38
+   ]
+  },
+  {
+   "country": "Denmark",
+   "n": 5,
+   "top_ranks": [
+    1088,
+    2626,
+    2719,
+    6234,
+    6640
+   ],
+   "top4_avg_rank": 3167,
+   "strength": 58.3,
+   "seed_est": 35,
+   "tier": "D",
+   "seed_range": [
+    34,
+    38
+   ]
+  },
+  {
+   "country": "Sweden",
+   "n": 6,
+   "top_ranks": [
+    1943,
+    2491,
+    3251,
+    4083,
+    5884,
+    6305
+   ],
+   "top4_avg_rank": 2942,
+   "strength": 55.9,
+   "seed_est": 36,
+   "tier": "D",
+   "seed_range": [
+    35,
+    40
+   ]
+  },
+  {
+   "country": "Latvia",
+   "n": 5,
+   "top_ranks": [
+    1127,
+    3240,
+    3399,
+    5214,
+    5258
+   ],
+   "top4_avg_rank": 3245,
+   "strength": 55.4,
+   "seed_est": 37,
+   "tier": "D",
+   "seed_range": [
+    34,
+    40
+   ]
+  },
+  {
+   "country": "Saudi Arabia",
+   "n": 5,
+   "top_ranks": [
+    2234,
+    2312,
+    2771,
+    5117,
+    5303
+   ],
+   "top4_avg_rank": 3108,
+   "strength": 54.1,
+   "seed_est": 38,
+   "tier": "D",
+   "seed_range": [
+    36,
+    41
+   ]
+  },
+  {
+   "country": "Netherlands",
+   "n": 7,
+   "top_ranks": [
+    1368,
+    2721,
+    4464,
+    4597,
+    6284,
+    9027,
+    9768
+   ],
+   "top4_avg_rank": 3288,
+   "strength": 53.6,
+   "seed_est": 39,
+   "tier": "D",
+   "seed_range": [
+    36,
+    42
+   ]
+  },
+  {
+   "country": "Slovakia",
+   "n": 4,
+   "top_ranks": [
+    1293,
+    2644,
+    4550,
+    5479
+   ],
+   "top4_avg_rank": 3492,
+   "strength": 51.7,
+   "seed_est": 40,
+   "tier": "D",
+   "seed_range": [
+    38,
+    43
+   ]
+  },
+  {
+   "country": "Bulgaria",
+   "n": 5,
+   "top_ranks": [
+    1475,
+    2209,
+    5223,
+    5417,
+    7149
+   ],
+   "top4_avg_rank": 3581,
+   "strength": 51.2,
+   "seed_est": 41,
+   "tier": "D",
+   "seed_range": [
+    37,
+    44
+   ]
+  },
+  {
+   "country": "Macau",
+   "n": 7,
+   "top_ranks": [
+    2396,
+    2839,
+    3462,
+    4574,
+    5778,
+    7772,
+    9077
+   ],
+   "top4_avg_rank": 3318,
+   "strength": 50.2,
+   "seed_est": 42,
+   "tier": "D",
+   "seed_range": [
+    39,
+    44
+   ]
+  },
+  {
+   "country": "Spain",
+   "n": 9,
+   "top_ranks": [
+    3022,
+    3096,
+    3399,
+    3728,
+    6084,
+    6594,
+    7270,
+    8416
+   ],
+   "top4_avg_rank": 3311,
+   "strength": 49.7,
+   "seed_est": 43,
+   "tier": "D",
+   "seed_range": [
+    39,
+    44
+   ]
+  },
+  {
+   "country": "Switzerland",
+   "n": 4,
+   "top_ranks": [
+    1717,
+    3790,
+    4118,
+    4237
+   ],
+   "top4_avg_rank": 3466,
+   "strength": 48.6,
+   "seed_est": 44,
+   "tier": "D",
+   "seed_range": [
+    39,
+    45
+   ]
+  },
+  {
+   "country": "Italy",
+   "n": 4,
+   "top_ranks": [
+    1582,
+    2868,
+    5731,
+    7031
+   ],
+   "top4_avg_rank": 4303,
+   "strength": 43.4,
+   "seed_est": 45,
+   "tier": "D",
+   "seed_range": [
+    44,
+    46
+   ]
+  },
+  {
+   "country": "Ukraine",
+   "n": 7,
+   "top_ranks": [
+    1596,
+    4305,
+    4592,
+    7081,
+    7373,
+    7529,
+    8348
+   ],
+   "top4_avg_rank": 4394,
+   "strength": 42.1,
+   "seed_est": 46,
+   "tier": "D",
+   "seed_range": [
+    44,
+    46
+   ]
+  },
+  {
+   "country": "Nicaragua",
+   "n": 4,
+   "top_ranks": [
+    1100,
+    5127,
+    6636,
+    7976
+   ],
+   "top4_avg_rank": 5210,
+   "strength": 38.1,
+   "seed_est": 47,
+   "tier": "D",
+   "seed_range": [
+    46,
+    47
+   ]
+  },
+  {
+   "country": "India",
+   "n": 4,
+   "top_ranks": [
+    2304,
+    4822,
+    4936,
+    9481
+   ],
+   "top4_avg_rank": 5386,
+   "strength": 32.1,
+   "seed_est": 48,
+   "tier": "D",
+   "seed_range": [
+    48,
+    49
+   ]
+  },
+  {
+   "country": "Pakistan",
+   "n": 4,
+   "top_ranks": [
+    3213,
+    3952,
+    5903,
+    9523
+   ],
+   "top4_avg_rank": 5648,
+   "strength": 28.7,
+   "seed_est": 49,
+   "tier": "D",
+   "seed_range": [
+    48,
+    50
+   ]
+  },
+  {
+   "country": "Morocco",
+   "n": 4,
+   "top_ranks": [
+    3840,
+    4367,
+    5164,
+    8568
+   ],
+   "top4_avg_rank": 5485,
+   "strength": 28.2,
+   "seed_est": 50,
+   "tier": "D",
+   "seed_range": [
+    48,
+    50
+   ]
+  }
+ ],
+ "tiers": [
+  {
+   "tier": "A",
+   "label": "favourites",
+   "seeds": "1-8",
+   "count": 8
+  },
+  {
+   "tier": "B",
+   "label": "contenders",
+   "seeds": "9-16",
+   "count": 8
+  },
+  {
+   "tier": "C",
+   "label": "bracket",
+   "seeds": "17-32",
+   "count": 16
+  },
+  {
+   "tier": "D",
+   "label": "outside top 32",
+   "seeds": "33+",
+   "count": 18
+  }
+ ],
+ "rivals": [
+  {
+   "country": "Chile",
+   "seed_est": 25,
+   "strength": 81.6,
+   "n": 11,
+   "why": "just above us on paper (strength 81.6 vs 74.8)",
+   "edge": "they have more depth (11 vs 7 registered); their top 4 average #1,778 vs our #1,928",
+   "win_chance": 15,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 1778
+   }
+  },
+  {
+   "country": "France",
+   "seed_est": 26,
+   "strength": 80.0,
+   "n": 14,
+   "why": "just above us on paper (strength 80.0 vs 74.8)",
+   "edge": "they have more depth (14 vs 7 registered); their top 4 average #1,859 vs our #1,928",
+   "win_chance": 21,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 1859
+   }
+  },
+  {
+   "country": "Colombia",
+   "seed_est": 27,
+   "strength": 78.6,
+   "n": 17,
+   "why": "just above us on paper (strength 78.6 vs 74.8)",
+   "edge": "they have more depth (17 vs 7 registered); their top 4 average #1,966 vs our #1,928",
+   "win_chance": 28,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 1966
+   }
+  },
+  {
+   "country": "Finland",
+   "seed_est": 28,
+   "strength": 78.5,
+   "n": 9,
+   "why": "just above us on paper (strength 78.5 vs 74.8)",
+   "edge": "similar depth (9 vs 7); their top 4 average #1,833 vs our #1,928",
+   "win_chance": 28,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 1833
+   }
+  },
+  {
+   "country": "Belgium",
+   "seed_est": 29,
+   "strength": 77.6,
+   "n": 6,
+   "why": "just above us on paper (strength 77.6 vs 74.8)",
+   "edge": "we have more depth (7 vs 6 registered); their top 4 average #1,732 vs our #1,928",
+   "win_chance": 33,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 1732
+   }
+  },
+  {
+   "country": "United Arab Emirates",
+   "seed_est": 31,
+   "strength": 72.1,
+   "n": 5,
+   "why": "just below us on paper (strength 72.1 vs 74.8)",
+   "edge": "we have more depth (7 vs 5 registered); their top 4 average #2,074 vs our #1,928",
+   "win_chance": 66,
+   "rank_compare": {
+    "ireland_top4_avg": 1928,
+    "them_top4_avg": 2074
+   }
+  }
+ ],
+ "ro32": {
+  "likely_opponent": "China",
+  "seed_match": "3 vs 30",
+  "win_chance": 0,
+  "notes": "if seeding follows registrations, China (top 4 avg #1,074) is the likely first opponent. qualifiers decide the real seed, so a strong qualifier run moves this a lot."
+ },
+ "charts": {
+  "registrations_share": [
+   {
+    "label": "top 10 countries",
+    "v": 366
+   },
+   {
+    "label": "everyone else",
+    "v": 429
+   },
+   {
+    "label": "Ireland",
+    "v": 7
+   }
+  ],
+  "ireland_rank_bands": [
+   {
+    "label": "1000-1999",
+    "v": 2
+   },
+   {
+    "label": "2000-2999",
+    "v": 3
+   },
+   {
+    "label": "3000-4999",
+    "v": 1
+   },
+   {
+    "label": "5000+",
+    "v": 1
+   }
+  ],
+  "strength_ladder": [
+   {
+    "label": "Mexico",
+    "v": 82.7,
+    "ie": false,
+    "seed": 24
+   },
+   {
+    "label": "Chile",
+    "v": 81.6,
+    "ie": false,
+    "seed": 25
+   },
+   {
+    "label": "France",
+    "v": 80.0,
+    "ie": false,
+    "seed": 26
+   },
+   {
+    "label": "Colombia",
+    "v": 78.6,
+    "ie": false,
+    "seed": 27
+   },
+   {
+    "label": "Finland",
+    "v": 78.5,
+    "ie": false,
+    "seed": 28
+   },
+   {
+    "label": "Belgium",
+    "v": 77.6,
+    "ie": false,
+    "seed": 29
+   },
+   {
+    "label": "Ireland",
+    "v": 74.8,
+    "ie": true,
+    "seed": 30
+   },
+   {
+    "label": "United Arab Emirates",
+    "v": 72.1,
+    "ie": false,
+    "seed": 31
+   },
+   {
+    "label": "Türkiye",
+    "v": 66.0,
+    "ie": false,
+    "seed": 32
+   },
+   {
+    "label": "Romania",
+    "v": 64.9,
+    "ie": false,
+    "seed": 33
+   },
+   {
+    "label": "Venezuela",
+    "v": 59.0,
+    "ie": false,
+    "seed": 34
+   },
+   {
+    "label": "Denmark",
+    "v": 58.3,
+    "ie": false,
+    "seed": 35
+   }
+  ]
+ },
+ "caveats": [
+  "o!TR ratings not included yet: the o!TR leaderboard sits behind a Cloudflare check.",
+  "SureFir3 is not registered yet (registrations close 19 Dec); Ireland has 7 registered.",
+  "assumes a team needs at least 4 registered players to enter.",
+  "registration snapshot from 13 Dec; teams can still grow or shrink.",
+  "rank is a rough proxy: it ignores skillset fit, tournament experience and who actually plays."
+ ]
+}
