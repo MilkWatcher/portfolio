@@ -15,4 +15,10 @@ Add a folder, then run `node build-albums.js` before you push. GitHub Pages does
 ```
 
 - Albums are listed newest `date` first.
+
+## from your phone
+
+Open `sojumilk.ie/upload.html` (not linked anywhere; add it to your home screen). Pick an album or name a new one, pick photos, add captions, and tap upload. Photos are shrunk to 1600px JPEG (HEIC too) and committed with `albums.json` in one commit, so you don't run the script. The site updates about a minute later. Run `git pull` on the laptop before your next push.
+
+The page is public; the token is the lock. Make one at GitHub → Settings → Developer settings → Fine-grained tokens: repository access **only portfolio**, permission **Contents: read and write**, with an expiry. Let iOS save it as a password for sojumilk.ie. If it ever leaks, delete the token on GitHub and revert the commit.
 - `.mov` from an iPhone plays in Safari but often not in Chrome. Convert to mp4 if you want everyone to see it.

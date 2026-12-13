@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const busyDays = require('./calendar.js');
 
-// december 2026; times without a zone are read as local time, so this passes in any time zone
+// times without a zone are read as local time, so this passes in any time zone
 const dec = items => [...busyDays(items, 2026, 11)];
 
 test('all-day end date is exclusive', () => {

@@ -1,12 +1,8 @@
 // Turns every folder in photos/ into an album in data/albums.json.
 // Run: node build-albums.js before you push (GitHub Pages has no build step)
 // Captions, place, date and cover you type into albums.json are kept on re-run.
-const fs = require('fs');
-const path = require('path');
-
+// upload.html also loads this file in the browser, where build is a global.
 const MEDIA = /\.(jpe?g|png|gif|webp|mp4|webm|mov)$/i;
-const root = path.join(__dirname, 'photos');
-const out = path.join(__dirname, 'data', 'albums.json');
 
 function build(oldAlbums, folders) {
     const old = Object.fromEntries(oldAlbums.map(a => [a.id, a]));
@@ -25,8 +21,15 @@ function build(oldAlbums, folders) {
         };
     }).filter(a => a.photos.length);
 }
+build.MEDIA = MEDIA;
 
-if (require.main === module) {
+if (typeof module === 'undefined') {
+    // browser: nothing to run
+} else if (require.main === module) {
+    const fs = require('fs');
+    const path = require('path');
+    const root = path.join(__dirname, 'photos');
+    const out = path.join(__dirname, 'data', 'albums.json');
     const folders = fs.readdirSync(root, { withFileTypes: true })
         .filter(d => d.isDirectory())
         .map(d => ({ name: d.name, files: fs.readdirSync(path.join(root, d.name)) }));
