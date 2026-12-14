@@ -1,0 +1,112 @@
+# Import an osu! multiplayer match into the Team Ireland stats pages (sojumilk.ie/4dm67-tits).
+#
+# Two ways to run it:
+#   1. Open an issue titled "import mp <link or id>" (optional label on the next line of the body).
+#      The "import mp" box on the stats page opens this issue for you. Only the repo owner can trigger it.
+#   2. Actions tab -> "4DM import" -> Run workflow, paste the link.
+#
+# Needs three repository secrets (Settings -> Secrets and variables -> Actions):
+#   OSU_CLIENT_ID, OSU_CLIENT_SECRET  from an osu! OAuth app (osu.ppy.sh/home/account/edit -> OAuth)
+#   TEAM_PW                           the page password
+#
+# The readable source and data never touch the repo: they live in 4dm67-tits/src.enc,
+# encrypted with TEAM_PW, and are unpacked only inside the runner.
+name: 4DM import
+
+on:
+  workflow_dispatch:
+    inputs:
+      mp:
+        description: osu! mp link or match id
+        required: true
+      label:
+        description: optional session label (e.g. "20 Dec scrim")
+        required: false
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: 4dm-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.issue.title, 'import mp') && github.event.issue.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install cryptography scipy
+
+      - name: Read the request
+        id: req
+        env:
+          IN_MP: ${{ github.event.inputs.mp }}
+          IN_LABEL: ${{ github.event.inputs.label }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          src = os.environ.get('IN_MP') or os.environ.get('ISSUE_TITLE', '')
+          m = re.search(r'(\d{6,})', src)
+          label = os.environ.get('IN_LABEL') or (os.environ.get('ISSUE_BODY') or '').strip().splitlines()[0:1]
+          label = label if isinstance(label, str) else (label[0] if label else '')
+          label = re.sub(r'[^\w .:/-]', '', label)[:40]
+          print('id=' + (m.group(1) if m else ''))
+          print('label=' + label)
+          PY
+
+      - name: Rebuild the pages
+        env:
+          TEAM_PW: ${{ secrets.TEAM_PW }}
+          OSU_CLIENT_ID: ${{ secrets.OSU_CLIENT_ID }}
+          OSU_CLIENT_SECRET: ${{ secrets.OSU_CLIENT_SECRET }}
+          MP_ID: ${{ steps.req.outputs.id }}
+          MP_LABEL: ${{ steps.req.outputs.label }}
+        run: |
+          test -n "$MP_ID" || { echo "no match id found"; exit 1; }
+          python3 -I 4dm67-tits/bundle.py unpack 4dm67-tits/src.enc 4dm67-tits/src
+          python3 -I 4dm67-tits/src/import_match.py "$MP_ID" "$MP_LABEL" | tee import.log
+          ./4dm67-tits/src/build.sh
+          python3 -I 4dm67-tits/bundle.py pack 4dm67-tits/src 4dm67-tits/src.enc
+          rm -rf 4dm67-tits/src
+
+      - name: Commit
+        env:
+          MP_ID: ${{ steps.req.outputs.id }}
+        run: |
+          git config user.name "4dm-import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 4dm67-tits/index.html 4dm67-tits/rivals.html 4dm67-tits/countries.html 4dm67-tits/src.enc
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "Import mp $MP_ID into the 4DM27 stats"
+          git push origin HEAD:main
+
+      - name: Report back on the issue
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ job.status }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          if [ "$OK" = "success" ]; then
+            msg="Imported: $(cat import.log 2>/dev/null | tail -1). The pages update in a minute or two."
+          else
+            msg="Import failed. Check the run log in the Actions tab."
+          fi
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$msg"
+          gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"
