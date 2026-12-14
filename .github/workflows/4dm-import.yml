@@ -1,4 +1,4 @@
-# Import an osu! multiplayer match into the Team Ireland stats pages (sojumilk.ie/4dm67-tits).
+# Import an osu! multiplayer match into the Team Ireland stats pages (sojumilk.ie/4dm67-ta).
 #
 # Two ways to run it:
 #   1. Open an issue titled "import mp <link or id>" (optional label on the next line of the body).
@@ -9,7 +9,7 @@
 #   OSU_CLIENT_ID, OSU_CLIENT_SECRET  from an osu! OAuth app (osu.ppy.sh/home/account/edit -> OAuth)
 #   TEAM_PW                           the page password
 #
-# The readable source and data never touch the repo: they live in 4dm67-tits/src.enc,
+# The readable source and data never touch the repo: they live in 4dm67-ta/src.enc,
 # encrypted with TEAM_PW, and are unpacked only inside the runner.
 name: 4DM import
 
@@ -79,11 +79,11 @@ jobs:
           MP_LABEL: ${{ steps.req.outputs.label }}
         run: |
           test -n "$MP_ID" || { echo "no match id found"; exit 1; }
-          python3 -I 4dm67-tits/bundle.py unpack 4dm67-tits/src.enc 4dm67-tits/src
-          python3 -I 4dm67-tits/src/import_match.py "$MP_ID" "$MP_LABEL" | tee import.log
-          ./4dm67-tits/src/build.sh
-          python3 -I 4dm67-tits/bundle.py pack 4dm67-tits/src 4dm67-tits/src.enc
-          rm -rf 4dm67-tits/src
+          python3 -I 4dm67-ta/bundle.py unpack 4dm67-ta/src.enc 4dm67-ta/src
+          python3 -I 4dm67-ta/src/import_match.py "$MP_ID" "$MP_LABEL" | tee import.log
+          ./4dm67-ta/src/build.sh
+          python3 -I 4dm67-ta/bundle.py pack 4dm67-ta/src 4dm67-ta/src.enc
+          rm -rf 4dm67-ta/src
 
       - name: Commit
         env:
@@ -91,7 +91,7 @@ jobs:
         run: |
           git config user.name "4dm-import"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 4dm67-tits/index.html 4dm67-tits/rivals.html 4dm67-tits/countries.html 4dm67-tits/src.enc
+          git add 4dm67-ta/index.html 4dm67-ta/rivals.html 4dm67-ta/countries.html 4dm67-ta/src.enc
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -m "Import mp $MP_ID into the 4DM27 stats"
           git push origin HEAD:main

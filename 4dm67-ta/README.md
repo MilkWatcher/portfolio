@@ -1,4 +1,4 @@
-# 4dm67-tits
+# 4dm67-ta
 
 Password-protected Team Ireland 4DM27 pages: `index.html` (trials stats), `rivals.html` (rivals & plan) and `countries.html` (every 4DM27 country).
 
