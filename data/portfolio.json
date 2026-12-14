@@ -15,6 +15,14 @@
   ],
   "projects": [
     {
+      "id": "4dm27",
+      "title": "4dm27: modelling the field",
+      "desc": "Data project for the osu!mania 4K World Cup. Collected 798 registrations, a scraped tournament-rating leaderboard and past results; cleaned duplicates and rating-cap cases; scored all 71 countries and ran 400 Monte Carlo reruns to give each a seed range. Tested my own rank-to-rating estimate (r² 0.06) and built the charts as hand-written SVG.",
+      "stack": ["Python", "statistics", "Monte Carlo", "web scraping", "SVG", "GitHub Actions"],
+      "skills": ["dsa", "web", "apis"],
+      "url": "4dm27/"
+    },
+    {
       "id": "catan",
       "title": "ranking catan",
       "desc": "Leaderboard for Catan game nights with friends. Tested a raw-points ELO model against real game results, found points-to-win outweighed skill, and replaced it with pairwise Glicko-2. Accounts, guest players, game logs with board photos, player profiles.",
